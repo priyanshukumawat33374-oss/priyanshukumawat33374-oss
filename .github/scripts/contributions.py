@@ -67,25 +67,34 @@ def chart(login, days):
     end_label = end.strftime("%d %b %Y")
     contributions = "contribution" if total == 1 else "contributions"
     active_days = "active day" if active == 1 else "active days"
+    # Keep the first flyby close to the most active dates, even on a sparse calendar.
+    targets = sorted((day for day in days if days[day][0]), key=lambda day: (-days[day][0], day))[:12]
+    def column_center(day):
+        return 94 + ((day - sunday).days // 7) * step
+
+    period = 8
+    flight_width = 930
+    phase = max(0, min((column_center(day) for day in targets), default=150) - 150) / flight_width * period
+    shots = []
     svg = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="245" viewBox="0 0 1000 245" role="img" aria-labelledby="title desc">',
         f'<title id="title">GitHub contribution activity for {escape(login)}</title>',
         f'<desc id="desc">{total} {contributions} on {active} {active_days}, {start_label} to {end_label}. Brighter squares indicate more activity.</desc>',
         '<style>',
         'text {font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}',
-        '.minor {font-size:13px;fill:#a3c3bb} .jet {animation:fly 16s ease-in-out infinite}',
-        '@keyframes fly {0%,5%{transform:translateX(0)} 89%,100%{transform:translateX(808px)}}',
-        '@media(prefers-reduced-motion:reduce){.jet{animation:none}}',
+        '.minor{font-size:13px;fill:#accdc5}.flight{animation:fly 8s linear infinite}',
+        '@keyframes fly{from{transform:translateX(0)}to{transform:translateX(930px)}}',
+        '.bolt{animation:fire 8s linear infinite;opacity:0}.impact{animation:hit 8s ease-out infinite;opacity:0}',
+        '@keyframes fire{0%{opacity:0;stroke-dashoffset:1}0.1%{opacity:1}2.6%{opacity:1;stroke-dashoffset:0}3.2%,100%{opacity:0;stroke-dashoffset:0}}',
+        '@keyframes hit{0%,2%{opacity:0;transform:scale(.28)}2.7%{opacity:1}8%,100%{opacity:0;transform:scale(1.6)}}',
+        '.impact{transform-box:fill-box;transform-origin:center}.glide{animation:glow .42s ease-in-out infinite alternate}',
+        '@keyframes glow{from{opacity:.45}to{opacity:1}}',
+        '@media(prefers-reduced-motion:reduce){.flight,.glide,.bolt,.impact{animation:none!important}.bolt,.impact{display:none}}',
         '</style>',
-        '<rect x="1" y="1" width="998" height="243" rx="13" fill="#07191b" stroke="#275155"/>',
-        '<text x="31" y="37" fill="#ecf8eb" font-size="23" font-weight="bold">Contribution flight</text>',
-        f'<text x="967" y="36" text-anchor="end" class="minor">{total} {contributions} · {active} {active_days}</text>',
-        '<path d="M88 67H966" fill="none" stroke="#2f5757" stroke-dasharray="2 7"/>',
-        '<g transform="translate(101 67)"><g class="jet">',
-        '<path fill="none" stroke="#ffc576" stroke-width="2" d="M-17 -2h7m-12 4h12"/>',
-        '<path fill="#72eacd" d="M-9 -3l-5 -6h4l7 5 8 -1 -11 -11h5L14 -5l9 1 6 4 -6 3 -9 1L-1 15h-5L5 4l-8 -1 -7 5h-4l5 -7z"/>',
-        '<path fill="#07191b" d="M13 -2h6l3 2h-9z"/>',
-        '</g></g>',
+        '<defs><linearGradient id="rim"><stop stop-color="#1e7167"/><stop offset=".45" stop-color="#174d49"/><stop offset="1" stop-color="#0b3536"/></linearGradient><clipPath id="grid"><rect x="48" y="101" width="928" height="105" rx="4"/></clipPath></defs>',
+        '<rect width="1000" height="245" rx="13" fill="url(#rim)"/><rect x="8" y="8" width="984" height="229" rx="9" fill="#0a2326" stroke="#459388"/>',
+        '<text x="31" y="43" fill="#ecf8eb" font-size="25" font-weight="bold">Contribution Activity</text>',
+        f'<text x="31" y="69" class="minor">{total} {contributions} · {active} {active_days}</text>',
     ]
     for label, row in (("Mon", 1), ("Wed", 3), ("Fri", 5)):
         svg.append(f'<text x="30" y="{121 + 13 * row}" class="minor">{label}</text>')
@@ -101,6 +110,25 @@ def chart(login, days):
         noun = "contribution" if count == 1 else "contributions"
         svg.append(f'<rect x="{x:.1f}" y="{y}" width="12" height="10" rx="2" fill="{COLORS[level]}"><title>{day}: {count} {noun}</title></rect>')
 
+        if day in targets:
+            cx, cy = column_center(day), y + 5
+            # The jet nose reaches the start of this tracer at the same instant it fires.
+            launch_x = cx - 34
+            instant = (launch_x - 48 - 19) / flight_width * period
+            delay = -((phase - instant) % period)
+            timing = f'style="animation-delay:{delay:.4f}s"'
+            shots.extend([
+                f'<path class="bolt" {timing} d="M{launch_x:.1f} 151L{cx:.1f} {cy}" pathLength="1" stroke-dasharray="0.32 1" stroke-linecap="round" stroke="#ffe09c" stroke-width="2.8"/>',
+                f'<g transform="translate({cx:.1f} {cy})"><g class="impact" {timing}><circle r="8" stroke="#96ffdb" fill="none" stroke-width="1.6"/><path d="M-11 0h5m12 0h5M0 -11v5m0 12v5" fill="none" stroke="#fff3b2"/></g></g>',
+            ])
+
+    svg.extend([
+        '<g clip-path="url(#grid)">', *shots,
+        f'<g transform="translate(48 151)"><g class="flight" style="animation-delay:-{phase:.4f}s">',
+        '<path class="glide" d="M-8 -3l-22 3 22 3z" fill="#ffa84f"/><path d="M-7 -1.5l-12 1.5 12 1.5z" fill="#fff4c6"/>',
+        '<path d="M-11 -4l-6 -7h4l8 5 6 1 -8 -13h4L11 -5l8 2 7 3 -7 3 -8 1L-3 17h-4L1 4l-6 1 -8 5h-4l6 -8z" fill="#a5ffdf" stroke="#193d42" stroke-width="1.2"/>',
+        '<path d="M4 -2h10l4 2 -4 1H4z" fill="#21777d"/></g></g></g>',
+    ])
     svg.append(f'<text x="30" y="227" class="minor">{start_label} — {end_label}</text>')
     svg.append('<text x="771" y="227" class="minor">Less</text>')
     for index, color in enumerate(COLORS):

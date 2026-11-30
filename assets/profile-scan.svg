@@ -6,19 +6,13 @@
 .name {font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:45px;font-weight:700;letter-spacing:-1.7px;fill:#ecf8eb}
 .label {font-size:12px;letter-spacing:1.3px;fill:#8fbaae}
 .meta {font-size:18px;fill:#d9eae0}
-@media (prefers-reduced-motion:no-preference) {
-  .scan {animation:scan-down 8s linear infinite}
-  @keyframes scan-down {
-    0%,8% {transform:translateY(0);opacity:0}
-    15%,46% {opacity:.38}
-    57%,100% {transform:translateY(235px);opacity:0}
-  }
-}
-</style>
+.scan{animation:scanDown 4.2s linear infinite}
+@keyframes scanDown{from{transform:translateY(-80px)}to{transform:translateY(375px)}}
+@media(prefers-reduced-motion:reduce){.scan{display:none}}</style>
 <defs>
   <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#24504b"/></pattern>
   <linearGradient id="sweep"><stop stop-color="#72eacd" stop-opacity="0"/><stop offset=".5" stop-color="#72eacd"/><stop offset="1" stop-color="#72eacd" stop-opacity="0"/></linearGradient>
-</defs>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#49ffda" stop-opacity="0"/><stop offset=".62" stop-color="#39d8c3" stop-opacity=".12"/><stop offset=".91" stop-color="#63ffe5" stop-opacity=".46"/><stop offset=".97" stop-color="#adffee" stop-opacity=".78"/><stop offset="1" stop-color="#69ffe2" stop-opacity="0"/></linearGradient><clipPath id="panel"><rect x="2" y="2" width="996" height="356" rx="12"/></clipPath></defs>
 <rect x=".5" y=".5" width="999" height="359" rx="12" fill="#07191b" stroke="#2d4f4c"/>
 <path d="M1 45.5H999" stroke="#2a4744"/>
 <g class="mono" font-size="13">
@@ -1305,7 +1299,7 @@
 <text fill="#1c4541" x="295.2" y="324.0">::</text>
 </g>
 <path d="M25 75V55h20m250 0h20v20M25 321v20h20m250 0h20v-20" fill="none" stroke="#619487" stroke-width="1.3"/>
-<rect class="scan" x="29" y="66" width="281" height="1.4" opacity="0" fill="url(#sweep)"/>
+
 <g class="mono">
   <text class="name" x="351" y="117">Priyanshu Kumawat</text>
   <text x="354" y="151" fill="#72eacd" font-size="20">Web development student</text>
@@ -1318,4 +1312,4 @@
   <text class="meta" x="497" y="290">Python, Git</text>
   <circle cx="358" cy="326" r="3" fill="#ffc576"/><text x="372" y="330" fill="#b3c8bc" font-size="14">Open to feedback and collaboration</text>
 </g>
-</svg>
+<g clip-path="url(#panel)"><g class="scan"><rect x="3" y="0" width="994" height="54" fill="url(#beam)"/></g></g></svg>
