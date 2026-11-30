@@ -31,33 +31,34 @@
 <clipPath id="cvalue10"><rect class="value10" x="0" y="-21" width="353.2" height="27"/></clipPath>
 </defs>
 <style>
+:root{--scan-cycle:6.5s}
 text{font-family:Menlo,Consolas,"Liberation Mono",monospace}
-.portrait-mask{animation:portrait 5.4s linear infinite}
+.portrait-mask{animation:portrait var(--scan-cycle) linear infinite}
 @keyframes portrait{0%{transform:scaleY(.012)}31%{transform:scaleY(.83)}44%,100%{transform:scaleY(1)}}
-.scan-beam{animation:sweep 5.4s linear infinite}
+.scan-beam{animation:sweep var(--scan-cycle) linear infinite}
 @keyframes sweep{0%{transform:translateY(-60px)}54%,100%{transform:translateY(610px)}}
-@keyframes key0{0%,1.11%{transform:scaleX(0)}3.52%,100%{transform:scaleX(1)}} .key0{animation:key0 5.4s steps(7,end) infinite}
-@keyframes value0{0%,2.22%{transform:scaleX(0)}7.26%,100%{transform:scaleX(1)}} .value0{animation:value0 5.4s steps(17,end) infinite}
-@keyframes key1{0%,3.56%{transform:scaleX(0)}5.96%,100%{transform:scaleX(1)}} .key1{animation:key1 5.4s steps(6,end) infinite}
-@keyframes value1{0%,4.67%{transform:scaleX(0)}12.37%,100%{transform:scaleX(1)}} .value1{animation:value1 5.4s steps(26,end) infinite}
-@keyframes key2{0%,6.00%{transform:scaleX(0)}8.41%,100%{transform:scaleX(1)}} .key2{animation:key2 5.4s steps(4,end) infinite}
-@keyframes value2{0%,7.11%{transform:scaleX(0)}13.93%,100%{transform:scaleX(1)}} .value2{animation:value2 5.4s steps(23,end) infinite}
-@keyframes key3{0%,8.44%{transform:scaleX(0)}10.85%,100%{transform:scaleX(1)}} .key3{animation:key3 5.4s steps(6,end) infinite}
-@keyframes value3{0%,9.56%{transform:scaleX(0)}15.19%,100%{transform:scaleX(1)}} .value3{animation:value3 5.4s steps(19,end) infinite}
-@keyframes key4{0%,10.89%{transform:scaleX(0)}13.56%,100%{transform:scaleX(1)}} .key4{animation:key4 5.4s steps(9,end) infinite}
-@keyframes value4{0%,12.00%{transform:scaleX(0)}19.78%,100%{transform:scaleX(1)}} .value4{animation:value4 5.4s steps(29,end) infinite}
-@keyframes key5{0%,13.33%{transform:scaleX(0)}16.89%,100%{transform:scaleX(1)}} .key5{animation:key5 5.4s steps(12,end) infinite}
-@keyframes value5{0%,14.44%{transform:scaleX(0)}16.85%,100%{transform:scaleX(1)}} .value5{animation:value5 5.4s steps(7,end) infinite}
-@keyframes key6{0%,15.78%{transform:scaleX(0)}19.63%,100%{transform:scaleX(1)}} .key6{animation:key6 5.4s steps(13,end) infinite}
-@keyframes value6{0%,16.89%{transform:scaleX(0)}19.30%,100%{transform:scaleX(1)}} .value6{animation:value6 5.4s steps(7,end) infinite}
-@keyframes key7{0%,18.22%{transform:scaleX(0)}20.63%,100%{transform:scaleX(1)}} .key7{animation:key7 5.4s steps(5,end) infinite}
-@keyframes value7{0%,19.33%{transform:scaleX(0)}21.74%,100%{transform:scaleX(1)}} .value7{animation:value7 5.4s steps(7,end) infinite}
-@keyframes key8{0%,20.67%{transform:scaleX(0)}23.33%,100%{transform:scaleX(1)}} .key8{animation:key8 5.4s steps(9,end) infinite}
-@keyframes value8{0%,21.78%{transform:scaleX(0)}24.19%,100%{transform:scaleX(1)}} .value8{animation:value8 5.4s steps(7,end) infinite}
-@keyframes key9{0%,23.11%{transform:scaleX(0)}26.37%,100%{transform:scaleX(1)}} .key9{animation:key9 5.4s steps(11,end) infinite}
-@keyframes value9{0%,24.22%{transform:scaleX(0)}26.63%,100%{transform:scaleX(1)}} .value9{animation:value9 5.4s steps(7,end) infinite}
-@keyframes key10{0%,25.56%{transform:scaleX(0)}27.96%,100%{transform:scaleX(1)}} .key10{animation:key10 5.4s steps(7,end) infinite}
-@keyframes value10{0%,26.67%{transform:scaleX(0)}34.44%,100%{transform:scaleX(1)}} .value10{animation:value10 5.4s steps(36,end) infinite}
+@keyframes key0{0%,1.11%{transform:scaleX(0)}3.52%,100%{transform:scaleX(1)}} .key0{animation:key0 var(--scan-cycle) steps(7,end) infinite}
+@keyframes value0{0%,2.22%{transform:scaleX(0)}7.26%,100%{transform:scaleX(1)}} .value0{animation:value0 var(--scan-cycle) steps(17,end) infinite}
+@keyframes key1{0%,3.56%{transform:scaleX(0)}5.96%,100%{transform:scaleX(1)}} .key1{animation:key1 var(--scan-cycle) steps(6,end) infinite}
+@keyframes value1{0%,4.67%{transform:scaleX(0)}12.37%,100%{transform:scaleX(1)}} .value1{animation:value1 var(--scan-cycle) steps(26,end) infinite}
+@keyframes key2{0%,6.00%{transform:scaleX(0)}8.41%,100%{transform:scaleX(1)}} .key2{animation:key2 var(--scan-cycle) steps(4,end) infinite}
+@keyframes value2{0%,7.11%{transform:scaleX(0)}13.93%,100%{transform:scaleX(1)}} .value2{animation:value2 var(--scan-cycle) steps(23,end) infinite}
+@keyframes key3{0%,8.44%{transform:scaleX(0)}10.85%,100%{transform:scaleX(1)}} .key3{animation:key3 var(--scan-cycle) steps(6,end) infinite}
+@keyframes value3{0%,9.56%{transform:scaleX(0)}15.19%,100%{transform:scaleX(1)}} .value3{animation:value3 var(--scan-cycle) steps(19,end) infinite}
+@keyframes key4{0%,10.89%{transform:scaleX(0)}13.56%,100%{transform:scaleX(1)}} .key4{animation:key4 var(--scan-cycle) steps(9,end) infinite}
+@keyframes value4{0%,12.00%{transform:scaleX(0)}19.78%,100%{transform:scaleX(1)}} .value4{animation:value4 var(--scan-cycle) steps(29,end) infinite}
+@keyframes key5{0%,13.33%{transform:scaleX(0)}16.89%,100%{transform:scaleX(1)}} .key5{animation:key5 var(--scan-cycle) steps(12,end) infinite}
+@keyframes value5{0%,14.44%{transform:scaleX(0)}16.85%,100%{transform:scaleX(1)}} .value5{animation:value5 var(--scan-cycle) steps(7,end) infinite}
+@keyframes key6{0%,15.78%{transform:scaleX(0)}19.63%,100%{transform:scaleX(1)}} .key6{animation:key6 var(--scan-cycle) steps(13,end) infinite}
+@keyframes value6{0%,16.89%{transform:scaleX(0)}19.30%,100%{transform:scaleX(1)}} .value6{animation:value6 var(--scan-cycle) steps(7,end) infinite}
+@keyframes key7{0%,18.22%{transform:scaleX(0)}20.63%,100%{transform:scaleX(1)}} .key7{animation:key7 var(--scan-cycle) steps(5,end) infinite}
+@keyframes value7{0%,19.33%{transform:scaleX(0)}21.74%,100%{transform:scaleX(1)}} .value7{animation:value7 var(--scan-cycle) steps(7,end) infinite}
+@keyframes key8{0%,20.67%{transform:scaleX(0)}23.33%,100%{transform:scaleX(1)}} .key8{animation:key8 var(--scan-cycle) steps(9,end) infinite}
+@keyframes value8{0%,21.78%{transform:scaleX(0)}24.19%,100%{transform:scaleX(1)}} .value8{animation:value8 var(--scan-cycle) steps(7,end) infinite}
+@keyframes key9{0%,23.11%{transform:scaleX(0)}26.37%,100%{transform:scaleX(1)}} .key9{animation:key9 var(--scan-cycle) steps(11,end) infinite}
+@keyframes value9{0%,24.22%{transform:scaleX(0)}26.63%,100%{transform:scaleX(1)}} .value9{animation:value9 var(--scan-cycle) steps(7,end) infinite}
+@keyframes key10{0%,25.56%{transform:scaleX(0)}27.96%,100%{transform:scaleX(1)}} .key10{animation:key10 var(--scan-cycle) steps(7,end) infinite}
+@keyframes value10{0%,26.67%{transform:scaleX(0)}34.44%,100%{transform:scaleX(1)}} .value10{animation:value10 var(--scan-cycle) steps(36,end) infinite}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.scan-beam{display:none}}
 </style>
 <rect x="1.5" y="1.5" width="1177" height="607" rx="18" fill="url(#shell)" stroke="#5acfb8" stroke-width="3"/>
