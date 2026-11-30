@@ -1,3 +1,7 @@
+## Profile scan
+
+<img src="./assets/profile-scan.svg" width="100%" alt="A cyan beam reveals my ASCII GitHub avatar and types my profile details and GitHub statistics." />
+
 <h1 align="center"><img src="./assets/header.svg" width="100%" alt="Priyanshu Kumawat" /></h1>
 
 <a href="https://github.com/priyanshukumawat33374-oss"><img src="./assets/profile.svg" width="100%" alt="Priyanshu Kumawat, web development student, with his GitHub avatar" /></a>
@@ -14,7 +18,3 @@ I’m Priyanshu, a student at upGrad School of Technology. I’m learning how to
 | --- | --- |
 | [HTML Only Manifesto](https://github.com/priyanshukumawat33374-oss/htmlwork/blob/main/3.html) | An HTML exercise about the early web. I used headings, lists and links to sketch a table of contents. |
 | [HTML image gallery](https://github.com/priyanshukumawat33374-oss/samplehtml/blob/main/index.html) | A small gallery where I practiced displaying images from local files and web URLs. |
-
-## Profile scan
-
-<img src="./assets/profile-scan.svg" width="100%" alt="An ASCII portrait of my GitHub avatar beside the languages and tools I’m learning." />

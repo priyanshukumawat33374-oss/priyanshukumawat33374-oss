@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 from datetime import date, datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
@@ -137,12 +138,51 @@ def chart(login, days):
     return "\n".join([*svg, "</svg>", ""])
 
 
+def refresh_profile_scan(login, days):
+    # Only public REST endpoints are used for the profile counters.
+    def public_json(route):
+        request = Request(f"https://api.github.com/users/{login}{route}",
+                          headers={"User-Agent": "github-profile-scan",
+                                   "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"})
+        with urlopen(request, timeout=30) as response:
+            return json.load(response)
+
+    account = public_json("")
+    total_stars = 0
+    page = 1
+    while True:
+        repos = public_json(f"/repos?type=owner&per_page=100&page={page}&sort=full_name")
+        total_stars += sum(repo["stargazers_count"] for repo in repos if not repo["private"])
+        if len(repos) < 100:
+            break
+        page += 1
+    stats = {
+        "repos": account["public_repos"],
+        "followers": account["followers"],
+        "stars": total_stars,
+        "contributions": sum(count for count, _ in days.values()),
+        "days": sum(count > 0 for count, _ in days.values()),
+    }
+    path = OUTPUT.with_name("profile-scan.svg")
+    svg = path.read_text(encoding="utf-8")
+    for name, value in stats.items():
+        pattern = rf'(<text id="stat-{name}"[^>]*>)[0-9,]+(</text>)'
+        svg, matches = re.subn(pattern, lambda m: f"{m[1]}{value:,}{m[2]}", svg)
+        if matches != 1:
+            raise ValueError(f"Missing or duplicate scan field: {name}")
+    temp = path.with_suffix(".tmp")
+    temp.write_text(svg, encoding="utf-8")
+    temp.replace(path)
+
+
 def main():
     login = os.environ["GITHUB_REPOSITORY_OWNER"]
     end = datetime.now(timezone.utc).date()
     start = end - timedelta(days=364)
     weeks = fetch_weeks(login, os.environ["GITHUB_TOKEN"], start, end)
-    content = chart(login, calendar_days(weeks, start, end))
+    days = calendar_days(weeks, start, end)
+    content = chart(login, days)
+    refresh_profile_scan(login, days)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     temporary = OUTPUT.with_suffix(".tmp")
     temporary.write_text(content, encoding="utf-8")
