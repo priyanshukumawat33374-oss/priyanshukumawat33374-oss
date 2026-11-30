@@ -1,6 +1,6 @@
 ## Profile scan
 
-<img src="./assets/profile-scan.svg" width="100%" alt="A cyan beam reveals my ASCII GitHub avatar and types my profile details and GitHub statistics." />
+<img src="./assets/profile-scan.svg?v=2" width="100%" alt="A cyan beam reveals my ASCII GitHub avatar and types my profile details and GitHub statistics." />
 
 <h1 align="center"><img src="./assets/header.svg" width="100%" alt="Priyanshu Kumawat" /></h1>
 
