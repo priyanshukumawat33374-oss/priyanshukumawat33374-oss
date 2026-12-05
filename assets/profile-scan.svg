@@ -949,7 +949,7 @@ text{font-family:Menlo,Consolas,"Liberation Mono",monospace}
 <g transform="translate(574 417.6)"><g clip-path="url(#ckey7)"><text fill="#8ef0e0" font-size="16">Stars</text></g></g>
 <g transform="translate(790 417.6)"><g clip-path="url(#cvalue7)"><text id="stat-stars" fill="#e7faec" font-size="16">0</text></g></g>
 <g transform="translate(574 458.4)"><g clip-path="url(#ckey8)"><text fill="#8ef0e0" font-size="16">Followers</text></g></g>
-<g transform="translate(790 458.4)"><g clip-path="url(#cvalue8)"><text id="stat-followers" fill="#e7faec" font-size="16">2</text></g></g>
+<g transform="translate(790 458.4)"><g clip-path="url(#cvalue8)"><text id="stat-followers" fill="#e7faec" font-size="16">3</text></g></g>
 <g transform="translate(574 499.2)"><g clip-path="url(#ckey9)"><text fill="#8ef0e0" font-size="16">Active Days</text></g></g>
 <g transform="translate(790 499.2)"><g clip-path="url(#cvalue9)"><text id="stat-days" fill="#e7faec" font-size="16">7</text></g></g>
 <g transform="translate(574 540.0)"><g clip-path="url(#ckey10)"><text fill="#8ef0e0" font-size="16">Contact</text></g></g>
