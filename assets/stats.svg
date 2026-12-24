@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 249" width="490" height="249" role="img" aria-labelledby="title desc">
+<title id="title">GitHub stats</title><desc id="desc">Stars and repositories are current totals. Commits are authored on default branches of owned public non-forks. Issues and PRs are opened this year. The medal counts active days this year.</desc>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#eeeaf2}
+.title{font-size:23px;font-weight:650}.label{fill:#bcb6c9;font-size:13px}
+.note{font:11px ui-monospace,Menlo,Consolas,monospace;fill:#a6a0b2}
+.num{font-size:17px;font-weight:650}
+.bar{transform-box:fill-box;transform-origin:center bottom;animation:grow 9s ease-in-out infinite}
+@keyframes grow{0%,100%{transform:scaleY(.72)}16%,88%{transform:scaleY(1)}}
+.coin{transform-box:fill-box;transform-origin:center;animation:flip 8s ease-in-out infinite}
+@keyframes flip{0%,75%,100%{transform:scaleX(1)}87%{transform:scaleX(.10)}}
+.wheel{transform-origin:119px 153px;animation:settle 10s ease-in-out infinite}
+@keyframes settle{0%,100%{transform:translateY(-2px) rotate(-4deg)}20%,85%{transform:none}}
+.flame{transform-box:fill-box;transform-origin:center bottom;animation:flicker 1.6s ease-in-out infinite alternate}
+@keyframes flicker{to{transform:scale(.91,1.09)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><linearGradient id="bg" x2="1" y2=".65"><stop stop-color="#1d1c2a"/><stop offset="1" stop-color="#101119"/></linearGradient>
+<linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#e2c9a0"/><stop offset=".48" stop-color="#b99972"/><stop offset="1" stop-color="#735e53"/></linearGradient></defs>
+<rect x="1" y="1" width="488" height="247" rx="18" fill="url(#bg)" stroke="#363444"/>
+<text x="24" y="38" class="title" text-anchor="start">GitHub stats</text>
+<text x="24" y="60" class="note" text-anchor="start">Public activity · 2026</text>
+<g class="bar"><path d="M31 195.0l10 -5 23 4 -9 6z" fill="#b594ce"/>
+<path d="M31 195.0l24 5v1.0l-24 -5z" fill="#b594ce" opacity=".80"/>
+<path d="M55 200.0l9 -6v1.0l-9 6z" fill="#b594ce" opacity=".49"/></g>
+<text x="45" y="184" class="num" text-anchor="middle">0</text>
+<text x="46" y="225" class="label" text-anchor="middle">Stars</text>
+<g class="bar"><path d="M93 107.0l10 -5 23 4 -9 6z" fill="#cb9c74"/>
+<path d="M93 107.0l24 5v89.0l-24 -5z" fill="#cb9c74" opacity=".80"/>
+<path d="M117 112.0l9 -6v89.0l-9 6z" fill="#cb9c74" opacity=".49"/></g>
+<text x="107" y="96" class="num" text-anchor="middle">14</text>
+<text x="108" y="225" class="label" text-anchor="middle">Commits</text>
+<g class="bar"><path d="M155 167.3l10 -5 23 4 -9 6z" fill="#83ac9e"/>
+<path d="M155 167.3l24 5v28.7l-24 -5z" fill="#83ac9e" opacity=".80"/>
+<path d="M179 172.3l9 -6v28.7l-9 6z" fill="#83ac9e" opacity=".49"/></g>
+<text x="169" y="156" class="num" text-anchor="middle">1</text>
+<text x="170" y="225" class="label" text-anchor="middle">PRs</text>
+<g class="bar"><path d="M217 195.0l10 -5 23 4 -9 6z" fill="#b88fa3"/>
+<path d="M217 195.0l24 5v1.0l-24 -5z" fill="#b88fa3" opacity=".80"/>
+<path d="M241 200.0l9 -6v1.0l-9 6z" fill="#b88fa3" opacity=".49"/></g>
+<text x="231" y="184" class="num" text-anchor="middle">0</text>
+<text x="232" y="225" class="label" text-anchor="middle">Issues</text>
+<g class="bar"><path d="M279 125.8l10 -5 23 4 -9 6z" fill="#889ec1"/>
+<path d="M279 125.8l24 5v70.2l-24 -5z" fill="#889ec1" opacity=".80"/>
+<path d="M303 130.8l9 -6v70.2l-9 6z" fill="#889ec1" opacity=".49"/></g>
+<text x="293" y="115" class="num" text-anchor="middle">7</text>
+<text x="294" y="225" class="label" text-anchor="middle">Repos</text>
+<g class="coin"><ellipse cx="411" cy="148" rx="35" ry="38" fill="#615244"/>
+<ellipse cx="407" cy="146" rx="35" ry="38" fill="url(#metal)"/><ellipse cx="407" cy="146" rx="30" ry="33" fill="none" stroke="#ebd5ae"/>
+<text x="407" y="155" text-anchor="middle" style="fill:#302820;font-size:26px;font-weight:bold">9</text></g>
+<text x="407" y="205" class="label" text-anchor="middle">Active days</text>
+</svg>

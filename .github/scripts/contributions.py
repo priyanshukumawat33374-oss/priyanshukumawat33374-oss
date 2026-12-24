@@ -7,6 +7,8 @@ from html import escape
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from profile_stats import refresh
+
 
 LEVELS = ("NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE")
 COLORS = ("#292938", "#57536c", "#777295", "#9a98b9", "#d5b78f")
@@ -127,6 +129,7 @@ def main():
     start = date(end.year, 1, 1)
     weeks = fetch_weeks(login, os.environ["GITHUB_TOKEN"], start, end)
     days = calendar_days(weeks, start, end)
+    refresh(login, days)
     content = chart(login, days)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     temporary = OUTPUT.with_suffix(".tmp")
