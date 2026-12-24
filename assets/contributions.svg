@@ -7,9 +7,9 @@
 .cell{animation-duration:16s;animation-timing-function:linear;animation-iteration-count:infinite}
 .grid{animation:clear 16s linear infinite}@keyframes clear{0%,84%{opacity:1}91%,99.9%{opacity:0}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style><defs><linearGradient id="bg" x2="1" y2=".5"><stop stop-color="#191925"/><stop offset="1" stop-color="#0f111a"/></linearGradient>
+</style><defs><linearGradient id="bg" x2="1" y2=".5"><stop stop-color="#151515"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
 <clipPath id="field"><rect x="69" y="118" width="884" height="129"/></clipPath></defs>
-<rect x="1" y="1" width="998" height="301" rx="20" fill="url(#bg)" stroke="#353342"/>
+<rect x="1" y="1" width="998" height="301" rx="20" fill="url(#bg)" stroke="#303030"/>
 <text x="30" y="48" fill="#efeaf1" font-size="30" font-weight="700">2026 contributions</text>
 <text x="966" y="46" text-anchor="end" class="mono">31 contributions · 9 active days</text>
 <path d="M30 66H969" stroke="#34313f"/>

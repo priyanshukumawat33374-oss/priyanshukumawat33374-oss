@@ -76,9 +76,9 @@ def card(width, height, title, description, parts):
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-labelledby="title desc">',
         f'<title id="title">{escape(title)}</title><desc id="desc">{escape(description)}</desc>',
         f'<style>{STYLE}</style>',
-        '<defs><linearGradient id="bg" x2="1" y2=".65"><stop stop-color="#1d1c2a"/><stop offset="1" stop-color="#101119"/></linearGradient>',
+        '<defs><linearGradient id="bg" x2="1" y2=".65"><stop stop-color="#151515"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>',
         '<linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#e2c9a0"/><stop offset=".48" stop-color="#b99972"/><stop offset="1" stop-color="#735e53"/></linearGradient></defs>',
-        f'<rect x="1" y="1" width="{width-2}" height="{height-2}" rx="18" fill="url(#bg)" stroke="#363444"/>',
+        f'<rect x="1" y="1" width="{width-2}" height="{height-2}" rx="18" fill="url(#bg)" stroke="#303030"/>',
         *parts, '</svg>', ''
     ])
 
@@ -109,8 +109,7 @@ def stats_card(values, active, year):
 
 def language_card():
     languages = (("HTML", "#486d91"), ("Python", "#407b74"), ("JavaScript", "#77828e"))
-    parts = ['<style>#bg stop:first-child{stop-color:#14191e}#bg stop:last-child{stop-color:#0d1115}'
-             'rect[fill="url(#bg)"]{stroke:#2b353e}.label{fill:#b6c1ca}.title,.num{fill:#e2e8ed}</style>',
+    parts = ['<style>.label{fill:#b6c1ca}.title,.num{fill:#e2e8ed}</style>',
              label(24, 42, "Languages I use", "title"),
              '<g class="wheel"><g transform="translate(119 153) scale(1 .76)">']
     for depth, opacity in ((10, .45), (0, 1)):

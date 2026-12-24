@@ -15,10 +15,10 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fi
 @keyframes flicker{to{transform:scale(.91,1.09)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<defs><linearGradient id="bg" x2="1" y2=".65"><stop stop-color="#1d1c2a"/><stop offset="1" stop-color="#101119"/></linearGradient>
+<defs><linearGradient id="bg" x2="1" y2=".65"><stop stop-color="#151515"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
 <linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#e2c9a0"/><stop offset=".48" stop-color="#b99972"/><stop offset="1" stop-color="#735e53"/></linearGradient></defs>
-<rect x="1" y="1" width="488" height="247" rx="18" fill="url(#bg)" stroke="#363444"/>
-<style>#bg stop:first-child{stop-color:#14191e}#bg stop:last-child{stop-color:#0d1115}rect[fill="url(#bg)"]{stroke:#2b353e}.label{fill:#b6c1ca}.title,.num{fill:#e2e8ed}</style>
+<rect x="1" y="1" width="488" height="247" rx="18" fill="url(#bg)" stroke="#303030"/>
+<style>.label{fill:#b6c1ca}.title,.num{fill:#e2e8ed}</style>
 <text x="24" y="42" class="title" text-anchor="start">Languages I use</text>
 <g class="wheel"><g transform="translate(119 153) scale(1 .76)">
 <circle r="61" cy="10" fill="none" stroke="#486d91" stroke-width="30" opacity="0.45" pathLength="3" stroke-dasharray=".98 3" transform="rotate(-90.0 0 10)"/>

@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 312" width="1000" height="312" role="img" aria-labelledby="title desc">
 <title id="title">Priyanshu Kumawat</title><desc id="desc">Colored tiles assemble into Priyanshu's avatar. His four learning interests orbit the portrait.</desc>
 <defs>
-<radialGradient id="sky" cx=".21" cy=".45" r=".82"><stop stop-color="#242236"/><stop offset=".53" stop-color="#151622"/><stop offset="1" stop-color="#0e1018"/></radialGradient>
+<radialGradient id="sky" cx=".21" cy=".45" r=".82"><stop stop-color="#191919"/><stop offset=".53" stop-color="#101010"/><stop offset="1" stop-color="#0b0b0b"/></radialGradient>
 <linearGradient id="ring"><stop stop-color="#a89bc8"/><stop offset=".48" stop-color="#7a99a4"/><stop offset="1" stop-color="#d5a87a"/></linearGradient>
 <clipPath id="portrait"><circle cx="169" cy="155" r="76"/></clipPath>
-<pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#948daa" opacity=".16"/></pattern>
+<pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#999999" opacity=".14"/></pattern>
 </defs><style>
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 .tile{animation:assemble 12s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -16,7 +16,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}.m
 .type{animation:type 12s steps(24,end) infinite}@keyframes type{0%,100%{width:0}25%,87%{width:300px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.tile{display:none}}
 </style>
-<rect x="1" y="1" width="998" height="310" rx="21" fill="url(#sky)" stroke="#353342"/>
+<rect x="1" y="1" width="998" height="310" rx="21" fill="url(#sky)" stroke="#303030"/>
 <rect x="5" y="5" width="323" height="301" rx="18" fill="url(#dots)"/>
 <circle cx="169" cy="155" r="113" fill="none" stroke="#4c455e" stroke-dasharray="2 6"/>
 <circle cx="169" cy="155" r="93" fill="none" stroke="#47404d"/>

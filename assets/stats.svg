@@ -15,9 +15,9 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fi
 @keyframes flicker{to{transform:scale(.91,1.09)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<defs><linearGradient id="bg" x2="1" y2=".65"><stop stop-color="#1d1c2a"/><stop offset="1" stop-color="#101119"/></linearGradient>
+<defs><linearGradient id="bg" x2="1" y2=".65"><stop stop-color="#151515"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
 <linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#e2c9a0"/><stop offset=".48" stop-color="#b99972"/><stop offset="1" stop-color="#735e53"/></linearGradient></defs>
-<rect x="1" y="1" width="488" height="247" rx="18" fill="url(#bg)" stroke="#363444"/>
+<rect x="1" y="1" width="488" height="247" rx="18" fill="url(#bg)" stroke="#303030"/>
 <text x="24" y="38" class="title" text-anchor="start">GitHub stats</text>
 <text x="24" y="60" class="note" text-anchor="start">Public activity · 2026</text>
 <g class="bar"><path d="M31 195.0l10 -5 23 4 -9 6z" fill="#b594ce"/>
