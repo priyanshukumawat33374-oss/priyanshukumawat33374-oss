@@ -1,6 +1,5 @@
 """Render public-repository stats and year-to-date contribution streaks."""
 
-from collections import Counter
 from datetime import timedelta
 from html import escape
 import json
@@ -53,13 +52,11 @@ def pages(route, **params):
 
 def public_stats(login, start, end):
     repos = list(pages(f"/users/{login}/repos", type="owner"))
-    languages = Counter()
     commits = 0
     for repo in repos:
         if repo["fork"] or repo["private"]:
             continue
         route = "/repos/" + repo["full_name"]
-        languages.update(api(route + "/languages"))
         try:
             commits += sum(1 for _ in pages(route + "/commits", author=login,
                 since=f"{start}T00:00:00Z", until=f"{end}T23:59:59Z"))
@@ -71,7 +68,7 @@ def public_stats(login, start, end):
         if result["incomplete_results"]:
             raise ValueError("GitHub returned incomplete issue search results")
         return result["total_count"]
-    return [sum(r["stargazers_count"] for r in repos), commits, opened("pr"), opened("issue"), len(repos)], languages
+    return [sum(r["stargazers_count"] for r in repos), commits, opened("pr"), opened("issue"), len(repos)]
 
 
 def card(width, height, title, description, parts):
@@ -110,38 +107,24 @@ def stats_card(values, active, year):
     return card(490, 249, "GitHub stats", "Stars and repositories are current totals. Commits are authored on default branches of owned public non-forks. Issues and PRs are opened this year. The medal counts active days this year.", parts)
 
 
-def language_card(languages):
-    ranked = sorted(((n,b) for n,b in languages.items() if b>0), key=lambda p:(-p[1],p[0]))
-    total = sum(b for _,b in ranked)
-    parts = [label(24,38,"Most used languages","title"),label(24,60,"By code size · public non-fork repositories","note")]
-    rings = ranked[:5]
-    if len(ranked)>5:
-        rings.append(("Other",sum(b for _,b in ranked[5:])))
-    parts.append('<g transform="translate(0 -12)"><g class="wheel"><g transform="translate(119 153) scale(1 .76)">')
-    for depth in (10, 0):
-        angle = 0
-        for i, (_,size) in enumerate(rings):
-            share = size/total
-            # pathLength normalizes the arc to percentages, including a single full circle.
-            parts.append(f'<circle cy="{depth}" r="61" fill="none" stroke="{PALETTE[i]}" stroke-width="30" opacity="{.45 if depth else 1}" pathLength="100" stroke-dasharray="{100*share:.7f} 100" transform="rotate({angle-90:.5f} 0 {depth})"/>')
-            angle += 360*share
-    parts.append('</g></g></g>')
-    parts.append(label(119,148,len(ranked),"num","middle"))
-    if not ranked:
-        parts.append(label(221,150,"No language data available"))
-    for i,(name,size) in enumerate(rings):
-        y=143 - (len(rings)-1)*12 + i*24
-        parts.extend([f'<circle cx="223" cy="{y-4}" r="5" fill="{PALETTE[i]}"/>',
-                      label(237,y,name),label(465,y,f"{100*size/total:.1f}%","note","end")])
-    description = ", ".join(f"{name}: {size} bytes" for name, size in ranked)
-    chart_labels = {name for name, _ in rings}
-    also_using = [name for name in ("Python", "JavaScript") if name not in chart_labels]
-    if also_using:
-        parts.extend(['<path d="M24 211H466" stroke="#363444"/>',
-                      label(24, 234, "Also using", "note"),
-                      label(111, 234, "  ·  ".join(also_using))])
-        description += ". Also using " + " and ".join(also_using) + "."
-    return card(490, 249, "Most used languages", description, parts)
+def language_card():
+    languages = (("HTML", "#b594ce"), ("Python", "#83ac9e"), ("JavaScript", "#d5b47f"))
+    parts = [label(24, 42, "Languages I use", "title"),
+             '<g class="wheel"><g transform="translate(119 153) scale(1 .76)">']
+    for depth, opacity in ((10, .45), (0, 1)):
+        for i, (_, color) in enumerate(languages):
+            angle = i * 360 / len(languages) - 90
+            parts.append(
+                f'<circle r="61" cy="{depth}" fill="none" stroke="{color}" stroke-width="30" '
+                f'opacity="{opacity}" pathLength="{len(languages)}" stroke-dasharray=".98 3" '
+                f'transform="rotate({angle} 0 {depth})"/>'
+            )
+    parts.extend(['</g></g>', label(119, 159, len(languages), "num", "middle")])
+    for i, (name, color) in enumerate(languages):
+        y = 122 + i * 32
+        parts.extend([f'<circle cx="249" cy="{y - 4}" r="5" fill="{color}"/>',
+                      label(265, y, name)])
+    return card(490, 249, "Languages I use", "One segment each for HTML, Python and JavaScript.", parts)
 
 
 def streak_card(days):
@@ -175,8 +158,8 @@ def streak_card(days):
 
 
 def refresh(login, days):
-    values,languages=public_stats(login,min(days),max(days))
+    values=public_stats(login,min(days),max(days))
     active=sum(count>0 for count,_ in days.values())
-    images={"stats":stats_card(values,active,max(days).year),"languages":language_card(languages),"streaks":streak_card(days)}
+    images={"stats":stats_card(values,active,max(days).year),"languages":language_card(),"streaks":streak_card(days)}
     for name,svg in images.items():
         (ASSETS/(name+".svg")).write_text(svg,encoding="utf-8")
