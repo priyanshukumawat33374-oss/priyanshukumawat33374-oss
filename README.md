@@ -4,11 +4,4 @@ I’m Priyanshu, a student at upGrad School of Technology. I’m learning how to
 
 [Browse my repositories](https://github.com/priyanshukumawat33374-oss?tab=repositories) · [Leave feedback on my HTML work](https://github.com/priyanshukumawat33374-oss/htmlwork/issues)
 
-## Projects
-
-| Project | What’s inside |
-| --- | --- |
-| [HTML Only Manifesto](https://github.com/priyanshukumawat33374-oss/htmlwork/blob/main/3.html) | An HTML exercise about the early web. I used headings, lists and links to sketch a table of contents. |
-| [HTML image gallery](https://github.com/priyanshukumawat33374-oss/samplehtml/blob/main/index.html) | A small gallery where I practiced displaying images from local files and web URLs. |
-
 <a href="https://github.com/priyanshukumawat33374-oss?tab=overview"><img src="./assets/contributions.svg?v=3" width="100%" alt="My contributions this calendar year. A crane drops daily activity blocks into the grid." /></a>
