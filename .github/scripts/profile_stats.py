@@ -117,7 +117,7 @@ def language_card(languages):
     rings = ranked[:5]
     if len(ranked)>5:
         rings.append(("Other",sum(b for _,b in ranked[5:])))
-    parts.append('<g class="wheel"><g transform="translate(119 153) scale(1 .76)">')
+    parts.append('<g transform="translate(0 -12)"><g class="wheel"><g transform="translate(119 153) scale(1 .76)">')
     for depth in (10, 0):
         angle = 0
         for i, (_,size) in enumerate(rings):
@@ -125,15 +125,23 @@ def language_card(languages):
             # pathLength normalizes the arc to percentages, including a single full circle.
             parts.append(f'<circle cy="{depth}" r="61" fill="none" stroke="{PALETTE[i]}" stroke-width="30" opacity="{.45 if depth else 1}" pathLength="100" stroke-dasharray="{100*share:.7f} 100" transform="rotate({angle-90:.5f} 0 {depth})"/>')
             angle += 360*share
-    parts.append('</g></g>')
-    parts.append(label(119,160,len(ranked),"num","middle"))
+    parts.append('</g></g></g>')
+    parts.append(label(119,148,len(ranked),"num","middle"))
     if not ranked:
         parts.append(label(221,150,"No language data available"))
     for i,(name,size) in enumerate(rings):
-        y=155 - (len(rings)-1)*12 + i*24
+        y=143 - (len(rings)-1)*12 + i*24
         parts.extend([f'<circle cx="223" cy="{y-4}" r="5" fill="{PALETTE[i]}"/>',
                       label(237,y,name),label(465,y,f"{100*size/total:.1f}%","note","end")])
-    return card(490,249,"Most used languages",", ".join(f"{n}: {b} bytes" for n,b in ranked),parts)
+    description = ", ".join(f"{name}: {size} bytes" for name, size in ranked)
+    chart_labels = {name for name, _ in rings}
+    also_using = [name for name in ("Python", "JavaScript") if name not in chart_labels]
+    if also_using:
+        parts.extend(['<path d="M24 211H466" stroke="#363444"/>',
+                      label(24, 234, "Also using", "note"),
+                      label(111, 234, "  ·  ".join(also_using))])
+        description += ". Also using " + " and ".join(also_using) + "."
+    return card(490, 249, "Most used languages", description, parts)
 
 
 def streak_card(days):
