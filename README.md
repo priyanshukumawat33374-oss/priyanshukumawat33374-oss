@@ -2,10 +2,6 @@
 
 <img src="./assets/profile-scan.svg?v=2" width="100%" alt="A cyan beam reveals my ASCII GitHub avatar and types my profile details and GitHub statistics." />
 
-<h1 align="center"><img src="./assets/header.svg" width="100%" alt="Priyanshu Kumawat" /></h1>
-
-<a href="https://github.com/priyanshukumawat33374-oss"><img src="./assets/profile.svg" width="100%" alt="Priyanshu Kumawat, web development student, with his GitHub avatar" /></a>
-
 I’m Priyanshu, a student at upGrad School of Technology. I’m learning how to build for the web, starting with HTML, CSS and JavaScript. I also work with Python. If you spot a way to make one of my pages clearer or easier to use, I’d love the feedback.
 
 [Browse my repositories](https://github.com/priyanshukumawat33374-oss?tab=repositories) · [Leave feedback on my HTML work](https://github.com/priyanshukumawat33374-oss/htmlwork/issues)
