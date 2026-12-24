@@ -108,8 +108,10 @@ def stats_card(values, active, year):
 
 
 def language_card():
-    languages = (("HTML", "#b594ce"), ("Python", "#83ac9e"), ("JavaScript", "#d5b47f"))
-    parts = [label(24, 42, "Languages I use", "title"),
+    languages = (("HTML", "#486d91"), ("Python", "#407b74"), ("JavaScript", "#77828e"))
+    parts = ['<style>#bg stop:first-child{stop-color:#14191e}#bg stop:last-child{stop-color:#0d1115}'
+             'rect[fill="url(#bg)"]{stroke:#2b353e}.label{fill:#b6c1ca}.title,.num{fill:#e2e8ed}</style>',
+             label(24, 42, "Languages I use", "title"),
              '<g class="wheel"><g transform="translate(119 153) scale(1 .76)">']
     for depth, opacity in ((10, .45), (0, 1)):
         for i, (_, color) in enumerate(languages):
