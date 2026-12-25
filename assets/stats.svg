@@ -28,25 +28,25 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fi
 <g class="bar"><path d="M93 107.0l10 -5 23 4 -9 6z" fill="#cb9c74"/>
 <path d="M93 107.0l24 5v89.0l-24 -5z" fill="#cb9c74" opacity=".80"/>
 <path d="M117 112.0l9 -6v89.0l-9 6z" fill="#cb9c74" opacity=".49"/></g>
-<text x="107" y="96" class="num" text-anchor="middle">19</text>
+<text x="107" y="96" class="num" text-anchor="middle">20</text>
 <text x="108" y="225" class="label" text-anchor="middle">Commits</text>
-<g class="bar"><path d="M155 158.3l10 -5 23 4 -9 6z" fill="#83ac9e"/>
-<path d="M155 158.3l24 5v37.7l-24 -5z" fill="#83ac9e" opacity=".80"/>
-<path d="M179 163.3l9 -6v37.7l-9 6z" fill="#83ac9e" opacity=".49"/></g>
-<text x="169" y="147" class="num" text-anchor="middle">2</text>
+<g class="bar"><path d="M155 136.2l10 -5 23 4 -9 6z" fill="#83ac9e"/>
+<path d="M155 136.2l24 5v59.8l-24 -5z" fill="#83ac9e" opacity=".80"/>
+<path d="M179 141.2l9 -6v59.8l-9 6z" fill="#83ac9e" opacity=".49"/></g>
+<text x="169" y="125" class="num" text-anchor="middle">6</text>
 <text x="170" y="225" class="label" text-anchor="middle">PRs</text>
 <g class="bar"><path d="M217 195.0l10 -5 23 4 -9 6z" fill="#b88fa3"/>
 <path d="M217 195.0l24 5v1.0l-24 -5z" fill="#b88fa3" opacity=".80"/>
 <path d="M241 200.0l9 -6v1.0l-9 6z" fill="#b88fa3" opacity=".49"/></g>
 <text x="231" y="184" class="num" text-anchor="middle">0</text>
 <text x="232" y="225" class="label" text-anchor="middle">Issues</text>
-<g class="bar"><path d="M279 128.6l10 -5 23 4 -9 6z" fill="#889ec1"/>
-<path d="M279 128.6l24 5v67.4l-24 -5z" fill="#889ec1" opacity=".80"/>
-<path d="M303 133.6l9 -6v67.4l-9 6z" fill="#889ec1" opacity=".49"/></g>
-<text x="293" y="118" class="num" text-anchor="middle">8</text>
+<g class="bar"><path d="M279 121.9l10 -5 23 4 -9 6z" fill="#889ec1"/>
+<path d="M279 121.9l24 5v74.1l-24 -5z" fill="#889ec1" opacity=".80"/>
+<path d="M303 126.9l9 -6v74.1l-9 6z" fill="#889ec1" opacity=".49"/></g>
+<text x="293" y="111" class="num" text-anchor="middle">11</text>
 <text x="294" y="225" class="label" text-anchor="middle">Repos</text>
 <g class="coin"><ellipse cx="411" cy="148" rx="35" ry="38" fill="#615244"/>
 <ellipse cx="407" cy="146" rx="35" ry="38" fill="url(#metal)"/><ellipse cx="407" cy="146" rx="30" ry="33" fill="none" stroke="#ebd5ae"/>
-<text x="407" y="155" text-anchor="middle" style="fill:#302820;font-size:26px;font-weight:bold">9</text></g>
+<text x="407" y="155" text-anchor="middle" style="fill:#302820;font-size:26px;font-weight:bold">10</text></g>
 <text x="407" y="205" class="label" text-anchor="middle">Active days</text>
 </svg>
