@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="510" viewBox="0 0 1180 510" role="img" aria-labelledby="title">
-<title id="title">Priyanshu Kumawat · Web development student at upGrad School of Technology</title>
+<title id="title">Priyanshu Kumawat · Student and aspiring AI engineer at upGrad School of Technology</title>
 <defs>
   <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
     <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#22d3ee" flood-opacity=".22"/>
@@ -9,6 +9,7 @@
 <style>
 text{font:16px ui-monospace,Menlo,Consolas,monospace;fill:#22d3ee}
 .meta{font-size:13px;fill:#94a3b8}.tab{font-size:12px;letter-spacing:3px;fill:#8495ae}
+.contact text{fill:#c084fc}
 .value text{font-weight:600;text-anchor:end;fill:#f1f5f9}
 </style>
 <rect width="1180" height="510" rx="18" fill="#0a101f"/>
@@ -20,20 +21,41 @@ text{font:16px ui-monospace,Menlo,Consolas,monospace;fill:#22d3ee}
   <rect id="visual" x="34" y="86" width="401" height="391" rx="11"/>
   <rect x="455" y="86" width="690" height="391" rx="11"/>
 </g>
-<rect x="479" y="110" width="276" height="31" rx="6" fill="#7037cf"/>
-<text x="617" y="131" text-anchor="middle" style="font-size:15px;font-weight:bold;fill:white">@priyanshukumawat33374-oss</text>
+<rect x="479" y="104" width="340" height="29" rx="6" fill="#7037cf"/>
+<text x="649" y="124" text-anchor="middle" style="font-size:15px;font-weight:bold;fill:white">priyanshukumawat33374@gmail.com</text>
 <g stroke="#39485c" stroke-width="2.5" stroke-dasharray="2 10">
-  <path d="M610 175H924 M610 210H871 M610 245H824 M610 324H882 M610 359H1030"/>
+  <path d="M609 157H928"/>
+  <path d="M609 184H801"/>
+  <path d="M609 211H918"/>
+  <path d="M609 238H830"/>
+  <path d="M609 265H908"/>
+  <path d="M609 292H899"/>
+  <path d="M609 351H791"/>
+  <path d="M609 378H908"/>
+  <path d="M609 405H840"/>
 </g>
-<text x="480" y="180">Name</text><text x="480" y="215">Role</text><text x="480" y="250">Education</text>
-<text x="480" y="294" class="meta">── Tech stack</text>
-<text x="480" y="329">Frontend</text><text x="480" y="364">Scripting</text>
+<text x="480" y="161">Subject</text>
+<text x="480" y="188">Role</text>
+<text x="480" y="215">Origin</text>
+<text x="480" y="242">Education</text>
+<text x="480" y="269">Status</text>
+<text x="480" y="296">Tools</text>
+<text x="480" y="329" class="meta">── Contact</text>
+<g class="contact">
+  <text x="480" y="355">Mail</text>
+  <text x="480" y="382">LinkedIn</text>
+  <text x="480" y="409">GitHub</text>
+</g>
 <g class="value">
-  <text x="1120" y="180">Priyanshu Kumawat</text>
-  <text x="1120" y="215">Web development student</text>
-  <text x="1120" y="250">upGrad School of Technology</text>
-  <text x="1120" y="329">HTML, CSS, JavaScript</text>
-  <text x="1120" y="364">Python</text>
+  <text x="1120" y="161">Priyanshu Kumawat</text>
+  <text x="1120" y="188">Student | Aspiring AI Engineer</text>
+  <text x="1120" y="215">Maharashtra, India</text>
+  <text x="1120" y="242">upGrad School of Technology</text>
+  <text x="1120" y="269">Building + Learning</text>
+  <text x="1120" y="296">VS Code, Git, Docker</text>
+  <text x="1120" y="355">priyanshukumawat33374@gmail.com</text>
+  <text x="1120" y="382">Priyanshu Kumawat ↗</text>
+  <text x="1120" y="409">@priyanshukumawat33374-oss</text>
 </g>
-<text x="480" y="447" style="fill:url(#prompt);font-weight:bold">&gt; GitHub activity below ↓</text>
+<text x="480" y="452" style="fill:url(#prompt);font-weight:bold">&gt; Open LinkedIn profile ↗</text>
 </svg>
