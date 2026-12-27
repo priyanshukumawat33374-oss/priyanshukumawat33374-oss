@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="510" viewBox="0 0 1180 510" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="639" viewBox="0 0 1180 639" role="img" aria-labelledby="title">
 <title id="title">Priyanshu Kumawat · Student and aspiring AI engineer at upGrad School of Technology</title>
 <defs>
   <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
@@ -12,50 +12,50 @@ text{font:16px ui-monospace,Menlo,Consolas,monospace;fill:#22d3ee}
 .contact text{fill:#c084fc}
 .value text{font-weight:600;text-anchor:end;fill:#f1f5f9}
 </style>
-<rect width="1180" height="510" rx="18" fill="#0a101f"/>
+<rect width="1180" height="639" rx="18" fill="#0a101f"/>
 <circle cx="28" cy="24" r="6" fill="#ff6058"/><circle cx="48" cy="24" r="6" fill="#ffbf2f"/><circle cx="68" cy="24" r="6" fill="#28c840"/>
 <text x="590" y="29" class="meta" text-anchor="middle">priyanshu@github ~ % ./profile.sh</text>
 <path d="M0 47H1180" stroke="#233044"/>
 <text class="tab" x="35" y="75">VISUAL.MAP</text><text class="tab" x="456" y="75">SYSTEM.INFO</text>
 <g fill="#0a101f" stroke="#12667e" filter="url(#glow)">
-  <rect id="visual" x="34" y="86" width="401" height="391" rx="11"/>
-  <rect x="455" y="86" width="690" height="391" rx="11"/>
+  <rect id="visual" x="34" y="86" width="401" height="520" rx="11"/>
+  <rect x="455" y="86" width="690" height="520" rx="11"/>
 </g>
-<rect x="479" y="104" width="340" height="29" rx="6" fill="#7037cf"/>
-<text x="649" y="124" text-anchor="middle" style="font-size:15px;font-weight:bold;fill:white">priyanshukumawat33374@gmail.com</text>
+<rect x="479" y="112" width="340" height="29" rx="6" fill="#7037cf"/>
+<text x="649" y="132" text-anchor="middle" style="font-size:15px;font-weight:bold;fill:white">priyanshukumawat33374@gmail.com</text>
 <g stroke="#39485c" stroke-width="2.5" stroke-dasharray="2 10">
-  <path d="M609 157H928"/>
-  <path d="M609 184H801"/>
-  <path d="M609 211H918"/>
-  <path d="M609 238H830"/>
-  <path d="M609 265H908"/>
-  <path d="M609 292H899"/>
-  <path d="M609 351H791"/>
-  <path d="M609 378H908"/>
-  <path d="M609 405H840"/>
+  <path d="M609 176H928"/>
+  <path d="M609 213H801"/>
+  <path d="M609 250H918"/>
+  <path d="M609 287H830"/>
+  <path d="M609 324H908"/>
+  <path d="M609 361H899"/>
+  <path d="M609 443H791"/>
+  <path d="M609 480H908"/>
+  <path d="M609 517H840"/>
 </g>
-<text x="480" y="161">Subject</text>
-<text x="480" y="188">Role</text>
-<text x="480" y="215">Origin</text>
-<text x="480" y="242">Education</text>
-<text x="480" y="269">Status</text>
-<text x="480" y="296">Tools</text>
-<text x="480" y="329" class="meta">── Contact</text>
+<text x="480" y="180">Subject</text>
+<text x="480" y="217">Role</text>
+<text x="480" y="254">Origin</text>
+<text x="480" y="291">Education</text>
+<text x="480" y="328">Status</text>
+<text x="480" y="365">Tools</text>
+<text x="480" y="412" class="meta">── Contact</text>
 <g class="contact">
-  <text x="480" y="355">Mail</text>
-  <text x="480" y="382">LinkedIn</text>
-  <text x="480" y="409">GitHub</text>
+  <text x="480" y="447">Mail</text>
+  <text x="480" y="484">LinkedIn</text>
+  <text x="480" y="521">GitHub</text>
 </g>
 <g class="value">
-  <text x="1120" y="161">Priyanshu Kumawat</text>
-  <text x="1120" y="188">Student | Aspiring AI Engineer</text>
-  <text x="1120" y="215">Maharashtra, India</text>
-  <text x="1120" y="242">upGrad School of Technology</text>
-  <text x="1120" y="269">Building + Learning</text>
-  <text x="1120" y="296">VS Code, Git, Docker</text>
-  <text x="1120" y="355">priyanshukumawat33374@gmail.com</text>
-  <text x="1120" y="382">Priyanshu Kumawat ↗</text>
-  <text x="1120" y="409">@priyanshukumawat33374-oss</text>
+  <text x="1120" y="180">Priyanshu Kumawat</text>
+  <text x="1120" y="217">Student | Aspiring AI Engineer</text>
+  <text x="1120" y="254">Maharashtra, India</text>
+  <text x="1120" y="291">upGrad School of Technology</text>
+  <text x="1120" y="328">Building + Learning</text>
+  <text x="1120" y="365">VS Code, Git, Docker</text>
+  <text x="1120" y="447">priyanshukumawat33374@gmail.com</text>
+  <text x="1120" y="484">Priyanshu Kumawat ↗</text>
+  <text x="1120" y="521">@priyanshukumawat33374-oss</text>
 </g>
-<text x="480" y="452" style="fill:url(#prompt);font-weight:bold">&gt; Open LinkedIn profile ↗</text>
+<text x="480" y="574" style="fill:url(#prompt);font-weight:bold">&gt; Open LinkedIn profile ↗</text>
 </svg>
