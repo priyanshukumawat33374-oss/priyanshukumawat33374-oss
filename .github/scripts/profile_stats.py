@@ -1,9 +1,9 @@
-"""Render public-repository stats and year-to-date contribution streaks."""
+"""Render public-repository stats and lifetime contribution streaks."""
 
+from collections import Counter
 from datetime import timedelta
 from html import escape
 import json
-import math
 import os
 from pathlib import Path
 from urllib.error import HTTPError
@@ -11,22 +11,6 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 ASSETS = Path(__file__).resolve().parents[2] / "assets"
-PALETTE = ("#b594ce", "#cb9c74", "#83ac9e", "#b88fa3", "#889ec1", "#b9ad83")
-STYLE = """
-text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#eeeaf2}
-.title{font-size:23px;font-weight:650}.label{fill:#bcb6c9;font-size:13px}
-.note{font:11px ui-monospace,Menlo,Consolas,monospace;fill:#a6a0b2}
-.num{font-size:17px;font-weight:650}
-.bar{transform-box:fill-box;transform-origin:center bottom;animation:grow 9s ease-in-out infinite}
-@keyframes grow{0%,100%{transform:scaleY(.72)}16%,88%{transform:scaleY(1)}}
-.coin{transform-box:fill-box;transform-origin:center;animation:flip 8s ease-in-out infinite}
-@keyframes flip{0%,75%,100%{transform:scaleX(1)}87%{transform:scaleX(.10)}}
-.wheel{transform-origin:119px 153px;animation:settle 10s ease-in-out infinite}
-@keyframes settle{0%,100%{transform:translateY(-2px) rotate(-4deg)}20%,85%{transform:none}}
-.flame{transform-box:fill-box;transform-origin:center bottom;animation:flicker 1.6s ease-in-out infinite alternate}
-@keyframes flicker{to{transform:scale(.91,1.09)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-"""
 
 
 def api(route, params=None):
@@ -50,117 +34,147 @@ def pages(route, **params):
         page += 1
 
 
-def public_stats(login, start, end):
+def public_stats(login, end):
     repos = list(pages(f"/users/{login}/repos", type="owner"))
+    languages = Counter()
+    contributed = set()
+    cutoff = (end - timedelta(days=364)).isoformat()
     commits = 0
     for repo in repos:
         if repo["fork"] or repo["private"]:
             continue
         route = "/repos/" + repo["full_name"]
+        languages.update(api(route + "/languages"))
         try:
-            commits += sum(1 for _ in pages(route + "/commits", author=login,
-                since=f"{start}T00:00:00Z", until=f"{end}T23:59:59Z"))
+            for item in pages(route + "/commits", author=login):
+                commits += 1
+                if item["commit"]["author"]["date"][:10] >= cutoff:
+                    contributed.add(repo["url"])
         except HTTPError as error:
-            if error.code != 409:  # An empty repository has no default-branch history.
+            if error.code != 409:
                 raise
+
     def opened(kind):
-        result = api("/search/issues", {"q": f"is:public author:{login} is:{kind} created:{start}..{end}", "per_page": 1})
-        if result["incomplete_results"]:
-            raise ValueError("GitHub returned incomplete issue search results")
-        return result["total_count"]
-    return [sum(r["stargazers_count"] for r in repos), commits, opened("pr"), opened("issue"), len(repos)]
+        query = f"is:public author:{login} is:{kind}"
+        page = 1
+        while True:
+            result = api("/search/issues", dict(q=query, per_page=100, page=page))
+            if result["incomplete_results"]:
+                raise ValueError("Incomplete GitHub search")
+            for item in result["items"]:
+                if item["created_at"][:10] >= cutoff:
+                    contributed.add(item["repository_url"])
+            if len(result["items"]) < 100 or page == 10:
+                return result["total_count"]
+            page += 1
+
+    stars = sum(repo["stargazers_count"] for repo in repos if not repo["private"])
+    return [stars, commits, opened("pr"), opened("issue"), len(contributed)], languages
 
 
-def card(width, height, title, description, parts):
-    return '\n'.join([
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-labelledby="title desc">',
-        f'<title id="title">{escape(title)}</title><desc id="desc">{escape(description)}</desc>',
-        f'<style>{STYLE}</style>',
-        '<defs><linearGradient id="bg" x2="1" y2=".65"><stop stop-color="#151515"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>',
-        '<linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#e2c9a0"/><stop offset=".48" stop-color="#b99972"/><stop offset="1" stop-color="#735e53"/></linearGradient></defs>',
-        f'<rect x="1" y="1" width="{width-2}" height="{height-2}" rx="18" fill="url(#bg)" stroke="#303030"/>',
+def card(width, height, title, parts):
+    return "\n".join([
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title">',
+        f'<title id="title">{escape(title)}</title>',
+        '<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#a3b1c6;font-size:14px}'
+        '.heading{font-weight:700;font-size:21px;fill:#22d3ee}.stat{font-weight:600;font-size:15px}'
+        '.number{font-weight:700;font-size:29px;fill:#f8fafc}.current{font-weight:700;fill:#22d3ee}'
+        '.date{font-size:13px;fill:#8596ae}</style>',
+        f'<rect width="{width}" height="{height}" rx="14" fill="#0a101f"/>',
         *parts, '</svg>', ''
     ])
 
 
-def label(x, y, value, style="label", anchor="start"):
+def label(x, y, value, style="", anchor="start"):
     return f'<text x="{x}" y="{y}" class="{style}" text-anchor="{anchor}">{escape(str(value))}</text>'
 
 
-def stats_card(values, active, year):
-    parts = [label(24, 38, "GitHub stats", "title"), label(24, 60, f"Public activity · {year}", "note")]
-    high = max(1, *values)
-    for i, (value, name, color) in enumerate(zip(values, ("Stars", "Commits", "PRs", "Issues", "Repos"), PALETTE)):
-        x = 31 + 62*i
-        h = 1 if not value else 8 + math.log1p(value)/math.log1p(high)*81
-        y = 196-h
+def stats_card(values):
+    title = "Priyanshu Kumawat’s GitHub Stats"
+    parts = [label(26, 37, title, "heading")]
+    rows = [
+        ("Total Stars Earned", "M0 -8 2 -3 8 -2 4 2 5 8 0 5 -5 8 -4 2 -8 -2 -2 -3Z"),
+        ("Total Commits", "M-7 -2A8 8 0 1 1-7 3 M-8 -7v6h5 M0 -4v4l3 2"),
+        ("Total PRs", "M-5 -3V4 M-5 -7a2 2 0 1 0 .01 0 M-5 4a2 2 0 1 0 .01 0 M5 4a2 2 0 1 0 .01 0 M5 4v-6q0-3-4-3l2-2 M1 -5l2 2"),
+        ("Total Issues", "M0 -8a8 8 0 1 0 .01 0 M0 -4v5 M0 4v.2"),
+        ("Contributed to (last year)", "M-6 6V-6q0-1 2-1H6V7H-5a2 2 0 0 1 0-4H6 M-2 6v3"),
+    ]
+    for index, ((name, path), value) in enumerate(zip(rows, values)):
+        y = 71 + 28 * index
         parts.extend([
-            f'<g class="bar"><path d="M{x} {y:.1f}l10 -5 23 4 -9 6z" fill="{color}"/>',
-            f'<path d="M{x} {y:.1f}l24 5v{h:.1f}l-24 -5z" fill="{color}" opacity=".80"/>',
-            f'<path d="M{x+24} {y+5:.1f}l9 -6v{h:.1f}l-9 6z" fill="{color}" opacity=".49"/></g>',
-            label(x+14, round(y-11), value, "num", "middle"), label(x+15, 225, name, anchor="middle")])
-    # Use a verifiable activity medal in place of an invented GitHub rank.
-    parts.extend(['<g class="coin"><ellipse cx="411" cy="148" rx="35" ry="38" fill="#615244"/>',
-                  '<ellipse cx="407" cy="146" rx="35" ry="38" fill="url(#metal)"/><ellipse cx="407" cy="146" rx="30" ry="33" fill="none" stroke="#ebd5ae"/>',
-                  f'<text x="407" y="155" text-anchor="middle" style="fill:#302820;font-size:26px;font-weight:bold">{active}</text></g>',
-                  label(407, 205, "Active days", anchor="middle")])
-    return card(490, 249, "GitHub stats", "Stars and repositories are current totals. Commits are authored on default branches of owned public non-forks. Issues and PRs are opened this year. The medal counts active days this year.", parts)
+            f'<path transform="translate(35 {y-5})" d="{path}" stroke="#a78bfa" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>',
+            label(54, y, name + ":", "stat"), label(299, y, f"{value:,}", "stat")
+        ])
+    return card(520, 211, title, parts)
 
 
-def language_card():
-    languages = (("HTML", "#486d91"), ("Python", "#407b74"), ("JavaScript", "#77828e"))
-    parts = ['<style>.label{fill:#b6c1ca}.title,.num{fill:#e2e8ed}</style>',
-             label(24, 42, "Languages I use", "title"),
-             '<g class="wheel"><g transform="translate(119 153) scale(1 .76)">']
-    for depth, opacity in ((10, .45), (0, 1)):
-        for i, (_, color) in enumerate(languages):
-            angle = i * 360 / len(languages) - 90
-            parts.append(
-                f'<circle r="61" cy="{depth}" fill="none" stroke="{color}" stroke-width="30" '
-                f'opacity="{opacity}" pathLength="{len(languages)}" stroke-dasharray=".98 3" '
-                f'transform="rotate({angle} 0 {depth})"/>'
-            )
-    parts.extend(['</g></g>', label(119, 159, len(languages), "num", "middle")])
-    for i, (name, color) in enumerate(languages):
-        y = 122 + i * 32
-        parts.extend([f'<circle cx="249" cy="{y - 4}" r="5" fill="{color}"/>',
-                      label(265, y, name)])
-    return card(490, 249, "Languages I use", "One segment each for HTML, Python and JavaScript.", parts)
+def language_card(languages):
+    colors = {"HTML": "#e47b51", "JavaScript": "#f1e05a", "Python": "#3776ab", "CSS": "#8b6adf"}
+    totals = Counter(languages)
+    for name in colors:
+        totals.setdefault(name, 0)
+    total = sum(totals.values())
+    ranked = totals.most_common()
+    if len(ranked) > 8:
+        ranked = ranked[:7] + [("Other", sum(size for _, size in ranked[7:]))]
+    parts = [label(26, 37, "Most Used Languages", "heading"),
+             '<clipPath id="bar"><rect x="26" y="60" width="468" height="9" rx="5"/></clipPath>']
+    x = 26
+    for i, (name, size) in enumerate(ranked):
+        share = size / total if total else 0
+        color = colors.get(name, ("#14b8a6", "#d09cf6", "#5885c8", "#bb974b")[i % 4])
+        if share:
+            width = 468 * share
+            parts.append(f'<rect clip-path="url(#bar)" x="{x:.3f}" y="60" width="{width:.3f}" height="9" fill="{color}"/>')
+            x += width
+        left = 32 + 235 * (i % 2)
+        y = 99 + 24 * (i // 2)
+        parts.extend([f'<circle cx="{left}" cy="{y-5}" r="5" fill="{color}"/>',
+                      label(left+13, y, f"{name} {share:.2%}")])
+    parts.append(label(26, 195, "By code size in public, non-fork repositories", "date"))
+    return card(520, 211, "Most Used Languages", parts)
 
 
 def streak_card(days):
-    start,end=min(days),max(days)
-    runs=[]
-    for d in sorted(days):
-        if days[d][0]:
-            if runs and d-runs[-1][1]==timedelta(days=1):
-                runs[-1]=(runs[-1][0],d)
-            else:
-                runs.append((d,d))
-    current = runs[-1] if runs and (end-runs[-1][1]).days<=1 else None
-    longest = max(runs,key=lambda r:r[1]-r[0],default=None)
-    def run_info(run):
+    runs = []
+    for day in sorted(days):
+        if not days[day][0]:
+            continue
+        if runs and day - runs[-1][1] == timedelta(days=1):
+            runs[-1] = (runs[-1][0], day)
+        else:
+            runs.append((day, day))
+    current = runs[-1] if runs and (max(days) - runs[-1][1]).days <= 1 else None
+    longest = max(runs, key=lambda run: run[1] - run[0], default=None)
+
+    def streak(run):
         if not run:
-            return 0,"—"
-        first,last=run
-        display=first.strftime("%b %d")
-        if last!=first:
-            display+=" – "+last.strftime("%b %d")
-        return (last-first).days+1,display
-    total=sum(c for c,_ in days.values())
-    parts=[label(26,38,f"Contribution streaks · {end.year}","title"),'<path d="M332 68v88m335 -88v88" stroke="#3c3848"/>']
-    for x,title,(value,dates) in zip((166,500,834),("Total contributions","Current streak","Longest streak"),
-        ((total,f"{start:%b %d} – {end:%b %d}"),run_info(current),run_info(longest))):
-        parts.extend([label(x,103,value,"title","middle"),label(x,132,title,anchor="middle"),label(x,153,dates,"note","middle")])
-    parts.extend(['<circle cx="500" cy="92" r="28" fill="none" stroke="#443e4a" stroke-width="2"/>',
-                  '<path d="M477 107a28 28 0 0 0 45 1" fill="none" stroke="#c5a17e" stroke-width="2"/>'])
-    parts.append('<path class="flame" d="M498 74c-9-2-9-10-3-15-1 5 2 6 3 6 0-4 4-7 3-12 10 9 10 17 4 21 1-4-1-6-3-8 0 4-4 5-4 8z" fill="#cca57e"/>')
-    return card(1000,176,"Contribution streaks",f"Year to date. Current streak remains active until the end of the next UTC day. {total} contributions.",parts)
+            return 0, "—"
+        first, last = run
+        dates = f"{first:%b %d}"
+        if first != last:
+            dates += f" – {last:%b %d}"
+        return (last-first).days + 1, dates
+
+    total = sum(count for count, _ in days.values())
+    parts = [
+        '<path d="M393 28v140 M787 28v140" stroke="#22d3ee" stroke-width="1.5"/>',
+        '<circle cx="590" cy="75" r="41" stroke="#a78bfa" stroke-width="5" fill="none"/>',
+        '<circle cx="590" cy="33" r="16" fill="#0a101f"/>',
+        '<path fill="#10b981" d="M590 18c4 8-5 11 0 16 4-2 5-6 4-10 13 11 6 22-4 22-10 0-15-11-7-19-1 6 2 7 2 7-1-7 6-9 5-16"/>',
+    ]
+    entries = [(197, "Total Contributions", (total, f"{min(days):%b %d, %Y} – Present")),
+               (590, "Current Streak", streak(current)), (983, "Longest Streak", streak(longest))]
+    for x, name, (value, dates) in entries:
+        middle = x == 590
+        parts.extend([label(x, 85, f"{value:,}", "number", "middle"),
+                      label(x, 145 if middle else 122, name, "current" if middle else "", "middle"),
+                      label(x, 170 if middle else 149, dates, "date", "middle")])
+    return card(1180, 196, "GitHub contribution streaks", parts)
 
 
 def refresh(login, days):
-    values=public_stats(login,min(days),max(days))
-    active=sum(count>0 for count,_ in days.values())
-    images={"stats":stats_card(values,active,max(days).year),"languages":language_card(),"streaks":streak_card(days)}
-    for name,svg in images.items():
-        (ASSETS/(name+".svg")).write_text(svg,encoding="utf-8")
+    values, languages = public_stats(login, max(days))
+    images = {"stats": stats_card(values), "languages": language_card(languages), "streaks": streak_card(days)}
+    for name, svg in images.items():
+        (ASSETS / (name + ".svg")).write_text(svg, encoding="utf-8")

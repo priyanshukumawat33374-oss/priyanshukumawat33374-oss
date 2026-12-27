@@ -1,52 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 249" width="490" height="249" role="img" aria-labelledby="title desc">
-<title id="title">GitHub stats</title><desc id="desc">Stars and repositories are current totals. Commits are authored on default branches of owned public non-forks. Issues and PRs are opened this year. The medal counts active days this year.</desc>
-<style>
-text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#eeeaf2}
-.title{font-size:23px;font-weight:650}.label{fill:#bcb6c9;font-size:13px}
-.note{font:11px ui-monospace,Menlo,Consolas,monospace;fill:#a6a0b2}
-.num{font-size:17px;font-weight:650}
-.bar{transform-box:fill-box;transform-origin:center bottom;animation:grow 9s ease-in-out infinite}
-@keyframes grow{0%,100%{transform:scaleY(.72)}16%,88%{transform:scaleY(1)}}
-.coin{transform-box:fill-box;transform-origin:center;animation:flip 8s ease-in-out infinite}
-@keyframes flip{0%,75%,100%{transform:scaleX(1)}87%{transform:scaleX(.10)}}
-.wheel{transform-origin:119px 153px;animation:settle 10s ease-in-out infinite}
-@keyframes settle{0%,100%{transform:translateY(-2px) rotate(-4deg)}20%,85%{transform:none}}
-.flame{transform-box:fill-box;transform-origin:center bottom;animation:flicker 1.6s ease-in-out infinite alternate}
-@keyframes flicker{to{transform:scale(.91,1.09)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style>
-<defs><linearGradient id="bg" x2="1" y2=".65"><stop stop-color="#151515"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
-<linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#e2c9a0"/><stop offset=".48" stop-color="#b99972"/><stop offset="1" stop-color="#735e53"/></linearGradient></defs>
-<rect x="1" y="1" width="488" height="247" rx="18" fill="url(#bg)" stroke="#303030"/>
-<text x="24" y="38" class="title" text-anchor="start">GitHub stats</text>
-<text x="24" y="60" class="note" text-anchor="start">Public activity · 2026</text>
-<g class="bar"><path d="M31 195.0l10 -5 23 4 -9 6z" fill="#b594ce"/>
-<path d="M31 195.0l24 5v1.0l-24 -5z" fill="#b594ce" opacity=".80"/>
-<path d="M55 200.0l9 -6v1.0l-9 6z" fill="#b594ce" opacity=".49"/></g>
-<text x="45" y="184" class="num" text-anchor="middle">0</text>
-<text x="46" y="225" class="label" text-anchor="middle">Stars</text>
-<g class="bar"><path d="M93 107.0l10 -5 23 4 -9 6z" fill="#cb9c74"/>
-<path d="M93 107.0l24 5v89.0l-24 -5z" fill="#cb9c74" opacity=".80"/>
-<path d="M117 112.0l9 -6v89.0l-9 6z" fill="#cb9c74" opacity=".49"/></g>
-<text x="107" y="96" class="num" text-anchor="middle">20</text>
-<text x="108" y="225" class="label" text-anchor="middle">Commits</text>
-<g class="bar"><path d="M155 136.2l10 -5 23 4 -9 6z" fill="#83ac9e"/>
-<path d="M155 136.2l24 5v59.8l-24 -5z" fill="#83ac9e" opacity=".80"/>
-<path d="M179 141.2l9 -6v59.8l-9 6z" fill="#83ac9e" opacity=".49"/></g>
-<text x="169" y="125" class="num" text-anchor="middle">6</text>
-<text x="170" y="225" class="label" text-anchor="middle">PRs</text>
-<g class="bar"><path d="M217 195.0l10 -5 23 4 -9 6z" fill="#b88fa3"/>
-<path d="M217 195.0l24 5v1.0l-24 -5z" fill="#b88fa3" opacity=".80"/>
-<path d="M241 200.0l9 -6v1.0l-9 6z" fill="#b88fa3" opacity=".49"/></g>
-<text x="231" y="184" class="num" text-anchor="middle">0</text>
-<text x="232" y="225" class="label" text-anchor="middle">Issues</text>
-<g class="bar"><path d="M279 121.9l10 -5 23 4 -9 6z" fill="#889ec1"/>
-<path d="M279 121.9l24 5v74.1l-24 -5z" fill="#889ec1" opacity=".80"/>
-<path d="M303 126.9l9 -6v74.1l-9 6z" fill="#889ec1" opacity=".49"/></g>
-<text x="293" y="111" class="num" text-anchor="middle">11</text>
-<text x="294" y="225" class="label" text-anchor="middle">Repos</text>
-<g class="coin"><ellipse cx="411" cy="148" rx="35" ry="38" fill="#615244"/>
-<ellipse cx="407" cy="146" rx="35" ry="38" fill="url(#metal)"/><ellipse cx="407" cy="146" rx="30" ry="33" fill="none" stroke="#ebd5ae"/>
-<text x="407" y="155" text-anchor="middle" style="fill:#302820;font-size:26px;font-weight:bold">10</text></g>
-<text x="407" y="205" class="label" text-anchor="middle">Active days</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="211" viewBox="0 0 520 211" role="img" aria-labelledby="title">
+<title id="title">Priyanshu Kumawat’s GitHub Stats</title>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#a3b1c6;font-size:14px}.heading{font-weight:700;font-size:21px;fill:#22d3ee}.stat{font-weight:600;font-size:15px}.number{font-weight:700;font-size:29px;fill:#f8fafc}.current{font-weight:700;fill:#22d3ee}.date{font-size:13px;fill:#8596ae}</style>
+<rect width="520" height="211" rx="14" fill="#0a101f"/>
+<text x="26" y="37" class="heading" text-anchor="start">Priyanshu Kumawat’s GitHub Stats</text>
+<path transform="translate(35 66)" d="M0 -8 2 -3 8 -2 4 2 5 8 0 5 -5 8 -4 2 -8 -2 -2 -3Z" stroke="#a78bfa" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54" y="71" class="stat" text-anchor="start">Total Stars Earned:</text>
+<text x="299" y="71" class="stat" text-anchor="start">0</text>
+<path transform="translate(35 94)" d="M-7 -2A8 8 0 1 1-7 3 M-8 -7v6h5 M0 -4v4l3 2" stroke="#a78bfa" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54" y="99" class="stat" text-anchor="start">Total Commits:</text>
+<text x="299" y="99" class="stat" text-anchor="start">20</text>
+<path transform="translate(35 122)" d="M-5 -3V4 M-5 -7a2 2 0 1 0 .01 0 M-5 4a2 2 0 1 0 .01 0 M5 4a2 2 0 1 0 .01 0 M5 4v-6q0-3-4-3l2-2 M1 -5l2 2" stroke="#a78bfa" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54" y="127" class="stat" text-anchor="start">Total PRs:</text>
+<text x="299" y="127" class="stat" text-anchor="start">6</text>
+<path transform="translate(35 150)" d="M0 -8a8 8 0 1 0 .01 0 M0 -4v5 M0 4v.2" stroke="#a78bfa" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54" y="155" class="stat" text-anchor="start">Total Issues:</text>
+<text x="299" y="155" class="stat" text-anchor="start">0</text>
+<path transform="translate(35 178)" d="M-6 6V-6q0-1 2-1H6V7H-5a2 2 0 0 1 0-4H6 M-2 6v3" stroke="#a78bfa" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54" y="183" class="stat" text-anchor="start">Contributed to (last year):</text>
+<text x="299" y="183" class="stat" text-anchor="start">8</text>
 </svg>

@@ -7,7 +7,7 @@ from html import escape
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from profile_stats import refresh
+from profile_stats import api, refresh
 
 
 LEVELS = ("NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE")
@@ -129,7 +129,14 @@ def main():
     start = date(end.year, 1, 1)
     weeks = fetch_weeks(login, os.environ["GITHUB_TOKEN"], start, end)
     days = calendar_days(weeks, start, end)
-    refresh(login, days)
+    created = date.fromisoformat(api(f"/users/{login}")["created_at"][:10])
+    history = {day: value for day, value in days.items() if day >= created}
+    for year in range(created.year, end.year):
+        first = max(created, date(year, 1, 1))
+        last = date(year, 12, 31)
+        prior = fetch_weeks(login, os.environ["GITHUB_TOKEN"], first, last)
+        history.update(calendar_days(prior, first, last))
+    refresh(login, history)
     content = chart(login, days)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     temporary = OUTPUT.with_suffix(".tmp")

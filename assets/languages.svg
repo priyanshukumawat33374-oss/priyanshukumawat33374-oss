@@ -1,38 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 249" width="490" height="249" role="img" aria-labelledby="title desc">
-<title id="title">Languages I use</title><desc id="desc">One segment each for HTML, Python and JavaScript.</desc>
-<style>
-text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#eeeaf2}
-.title{font-size:23px;font-weight:650}.label{fill:#bcb6c9;font-size:13px}
-.note{font:11px ui-monospace,Menlo,Consolas,monospace;fill:#a6a0b2}
-.num{font-size:17px;font-weight:650}
-.bar{transform-box:fill-box;transform-origin:center bottom;animation:grow 9s ease-in-out infinite}
-@keyframes grow{0%,100%{transform:scaleY(.72)}16%,88%{transform:scaleY(1)}}
-.coin{transform-box:fill-box;transform-origin:center;animation:flip 8s ease-in-out infinite}
-@keyframes flip{0%,75%,100%{transform:scaleX(1)}87%{transform:scaleX(.10)}}
-.wheel{transform-origin:119px 153px;animation:settle 10s ease-in-out infinite}
-@keyframes settle{0%,100%{transform:translateY(-2px) rotate(-4deg)}20%,85%{transform:none}}
-.flame{transform-box:fill-box;transform-origin:center bottom;animation:flicker 1.6s ease-in-out infinite alternate}
-@keyframes flicker{to{transform:scale(.91,1.09)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style>
-<defs><linearGradient id="bg" x2="1" y2=".65"><stop stop-color="#151515"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
-<linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#e2c9a0"/><stop offset=".48" stop-color="#b99972"/><stop offset="1" stop-color="#735e53"/></linearGradient></defs>
-<rect x="1" y="1" width="488" height="247" rx="18" fill="url(#bg)" stroke="#303030"/>
-<style>.label{fill:#b6c1ca}.title,.num{fill:#e2e8ed}</style>
-<text x="24" y="42" class="title" text-anchor="start">Languages I use</text>
-<g class="wheel"><g transform="translate(119 153) scale(1 .76)">
-<circle r="61" cy="10" fill="none" stroke="#486d91" stroke-width="30" opacity="0.45" pathLength="3" stroke-dasharray=".98 3" transform="rotate(-90.0 0 10)"/>
-<circle r="61" cy="10" fill="none" stroke="#407b74" stroke-width="30" opacity="0.45" pathLength="3" stroke-dasharray=".98 3" transform="rotate(30.0 0 10)"/>
-<circle r="61" cy="10" fill="none" stroke="#77828e" stroke-width="30" opacity="0.45" pathLength="3" stroke-dasharray=".98 3" transform="rotate(150.0 0 10)"/>
-<circle r="61" cy="0" fill="none" stroke="#486d91" stroke-width="30" opacity="1" pathLength="3" stroke-dasharray=".98 3" transform="rotate(-90.0 0 0)"/>
-<circle r="61" cy="0" fill="none" stroke="#407b74" stroke-width="30" opacity="1" pathLength="3" stroke-dasharray=".98 3" transform="rotate(30.0 0 0)"/>
-<circle r="61" cy="0" fill="none" stroke="#77828e" stroke-width="30" opacity="1" pathLength="3" stroke-dasharray=".98 3" transform="rotate(150.0 0 0)"/>
-</g></g>
-<text x="119" y="159" class="num" text-anchor="middle">3</text>
-<circle cx="249" cy="118" r="5" fill="#486d91"/>
-<text x="265" y="122" class="label" text-anchor="start">HTML</text>
-<circle cx="249" cy="150" r="5" fill="#407b74"/>
-<text x="265" y="154" class="label" text-anchor="start">Python</text>
-<circle cx="249" cy="182" r="5" fill="#77828e"/>
-<text x="265" y="186" class="label" text-anchor="start">JavaScript</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="211" viewBox="0 0 520 211" role="img" aria-labelledby="title">
+<title id="title">Most Used Languages</title>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#a3b1c6;font-size:14px}.heading{font-weight:700;font-size:21px;fill:#22d3ee}.stat{font-weight:600;font-size:15px}.number{font-weight:700;font-size:29px;fill:#f8fafc}.current{font-weight:700;fill:#22d3ee}.date{font-size:13px;fill:#8596ae}</style>
+<rect width="520" height="211" rx="14" fill="#0a101f"/>
+<text x="26" y="37" class="heading" text-anchor="start">Most Used Languages</text>
+<clipPath id="bar"><rect x="26" y="60" width="468" height="9" rx="5"/></clipPath>
+<rect clip-path="url(#bar)" x="26.000" y="60" width="468.000" height="9" fill="#e47b51"/>
+<circle cx="32" cy="94" r="5" fill="#e47b51"/>
+<text x="45" y="99" class="" text-anchor="start">HTML 100.00%</text>
+<circle cx="267" cy="94" r="5" fill="#f1e05a"/>
+<text x="280" y="99" class="" text-anchor="start">JavaScript 0.00%</text>
+<circle cx="32" cy="118" r="5" fill="#3776ab"/>
+<text x="45" y="123" class="" text-anchor="start">Python 0.00%</text>
+<circle cx="267" cy="118" r="5" fill="#8b6adf"/>
+<text x="280" y="123" class="" text-anchor="start">CSS 0.00%</text>
+<text x="26" y="195" class="date" text-anchor="start">By code size in public, non-fork repositories</text>
 </svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="510" viewBox="0 0 1180 510" role="img" aria-labelledby="title">
+<title id="title">Priyanshu Kumawat · Web development student at upGrad School of Technology</title>
+<defs>
+  <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
+    <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#22d3ee" flood-opacity=".22"/>
+  </filter>
+  <linearGradient id="prompt"><stop stop-color="#2dd4bf"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+</defs>
+<style>
+text{font:16px ui-monospace,Menlo,Consolas,monospace;fill:#22d3ee}
+.meta{font-size:13px;fill:#94a3b8}.tab{font-size:12px;letter-spacing:3px;fill:#8495ae}
+.value text{font-weight:600;text-anchor:end;fill:#f1f5f9}
+</style>
+<rect width="1180" height="510" rx="18" fill="#0a101f"/>
+<circle cx="28" cy="24" r="6" fill="#ff6058"/><circle cx="48" cy="24" r="6" fill="#ffbf2f"/><circle cx="68" cy="24" r="6" fill="#28c840"/>
+<text x="590" y="29" class="meta" text-anchor="middle">priyanshu@github ~ % ./profile.sh</text>
+<path d="M0 47H1180" stroke="#233044"/>
+<text class="tab" x="35" y="75">VISUAL.MAP</text><text class="tab" x="456" y="75">SYSTEM.INFO</text>
+<g fill="#0a101f" stroke="#12667e" filter="url(#glow)">
+  <rect id="visual" x="34" y="86" width="401" height="391" rx="11"/>
+  <rect x="455" y="86" width="690" height="391" rx="11"/>
+</g>
+<rect x="479" y="110" width="276" height="31" rx="6" fill="#7037cf"/>
+<text x="617" y="131" text-anchor="middle" style="font-size:15px;font-weight:bold;fill:white">@priyanshukumawat33374-oss</text>
+<g stroke="#39485c" stroke-width="2.5" stroke-dasharray="2 10">
+  <path d="M610 175H924 M610 210H871 M610 245H824 M610 324H882 M610 359H1030"/>
+</g>
+<text x="480" y="180">Name</text><text x="480" y="215">Role</text><text x="480" y="250">Education</text>
+<text x="480" y="294" class="meta">── Tech stack</text>
+<text x="480" y="329">Frontend</text><text x="480" y="364">Scripting</text>
+<g class="value">
+  <text x="1120" y="180">Priyanshu Kumawat</text>
+  <text x="1120" y="215">Web development student</text>
+  <text x="1120" y="250">upGrad School of Technology</text>
+  <text x="1120" y="329">HTML, CSS, JavaScript</text>
+  <text x="1120" y="364">Python</text>
+</g>
+<text x="480" y="447" style="fill:url(#prompt);font-weight:bold">&gt; GitHub activity below ↓</text>
+</svg>
