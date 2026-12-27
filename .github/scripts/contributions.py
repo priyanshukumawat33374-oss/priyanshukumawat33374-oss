@@ -11,7 +11,7 @@ from profile_stats import api, refresh
 
 
 LEVELS = ("NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE")
-COLORS = ("#292938", "#57536c", "#777295", "#9a98b9", "#d5b78f")
+COLORS = ("#141e32", "#223c86", "#783ced", "#26cce5", "#10b981")
 OUTPUT = Path(__file__).resolve().parents[2] / "assets" / "contributions.svg"
 QUERY = """
 query Calendar($login: String!, $from: DateTime!, $to: DateTime!) {
@@ -58,69 +58,104 @@ def calendar_days(weeks, start, end):
     return dict(sorted(days.items()))
 
 
+def sprite(rows, palette):
+    """Combine pixel runs by color so the SVG stays small."""
+    paths = {}
+    for y, row in enumerate(rows):
+        for x, pixel in enumerate(row):
+            if pixel != ".":
+                paths.setdefault(pixel, []).append(f"M{x} {y}h1v1h-1z")
+    return "".join(f'<path fill="{palette[key]}" d="{"".join(path)}"/>' for key, path in paths.items())
+
+
+def arcade():
+    palette = dict(w="#fff9e9", s="#bfbcd3", b="#242043", p="#ec4584",
+                   c="#58e5ef", v="#7651ce", r="#c43553", o="#ff7820", y="#ffe365")
+    pilot = sprite([
+        ".....pp.....", ".....ss.....", "..swwwwws...", ".swwwwwwws..",
+        ".wwbbbbbbws.", ".wwbcb bcbws.".replace(" ", "b"), ".swbbbbbbws.", "..sswwwwss..",
+        "....vvvv....", ".ppsvvvvspp.", ".ppbbbbbbpp.", "....byyb....",
+        "...ss..ss...", "..ppp..ppp..", ".pppp..pppp.",
+    ], palette)
+    drone = sprite([
+        "..r......r..", "..rr....rr..", ".rrrroorrrr.", ".rbbbbbbbbr.",
+        "rrbyybbyybrr", "rrbbbbbbbbrr", ".rroooooorr.", "..rroyyorr..",
+        "...rrrrrr...", ".rr..oo..rr.", ".o...yy...o.", ".....oo.....",
+    ], palette)
+    bomb = sprite([
+        ".........y.", ".......oyoy", "......s..y.", "....bbb....", "..vvbbbb...",
+        ".vsbbbbbb..", ".vsbbbbbbv.", ".vbbbbbbbv.", "..vbbbbvv..", "...vvvv....",
+    ], palette)
+    flame = sprite([
+        "....r....", "...ror...", ".r.oor.r.", "..royor..", ".rooyoor.", "..oywyo..",
+        ".roywyor.", "rooywyor.", ".roywyor.", "..oywyo..", "rooywyoor",
+        ".roywyor.", "..oywyo..", ".roywyor.", ".ooywyoo.", "rooywyoor",
+    ], palette)
+    arms = "".join(f'<use xlink:href="#arm" transform="rotate({angle})"/>' for angle in range(0,360,90))
+    return f"""
+<defs>
+  <g id="arm" transform="translate(-4.5 -16)">{flame}</g>
+  <g id="burst">{arms}<rect x="-2" y="-2" width="4" height="4" fill="#fff9cf"/></g>
+  <g id="pilot" transform="translate(-6 -8)">{pilot}</g>
+  <g id="drone" transform="translate(-6 -6)">{drone}</g>
+  <g id="bomb" transform="translate(-5 -5)">{bomb}</g>
+</defs>
+<style>
+.runner{{animation:run 14s linear infinite}}
+.enemy{{animation:patrol 14s linear infinite}}
+.walk{{animation:bob .25s steps(2) infinite alternate}}
+@keyframes bob{{to{{transform:translateY(-2px)}}}}
+@keyframes run{{
+  0%,9%{{transform:translate(1278px,179px)}} 17%{{transform:translate(1278px,210px)}}
+  33%{{transform:translate(1402px,210px)}} 40%{{transform:translate(1402px,148px)}}
+  47%,56%{{transform:translate(1464px,148px)}} 64%{{transform:translate(1464px,86px)}}
+  83%{{transform:translate(1247px,86px)}} 90%{{transform:translate(1247px,117px)}}
+  94%{{transform:translate(1216px,117px)}} 96%{{transform:translate(1216px,179px)}}
+  100%{{transform:translate(1278px,179px)}}
+}}
+@keyframes patrol{{
+  0%{{transform:translate(1247px,55px)}} 21%{{transform:translate(1464px,55px)}}
+  37%{{transform:translate(1464px,179px)}} 51%{{transform:translate(1557px,179px)}}
+  60%{{transform:translate(1557px,241px)}} 81%{{transform:translate(1340px,241px)}}
+  89%{{transform:translate(1340px,55px)}} 100%{{transform:translate(1247px,55px)}}
+}}
+.fuse{{animation:fuse 14s linear infinite}}
+@keyframes fuse{{0%,92%{{opacity:0}}93%,98%{{opacity:1}}99%,100%{{opacity:0}}}}
+.blast{{animation:explode 14s ease-out infinite}}
+@keyframes explode{{0%{{transform:scale(.6);opacity:1}}2%,5%{{transform:scale(1.12);opacity:1}}7%,97%{{opacity:0;transform:scale(.2)}}98%{{opacity:1;transform:scale(.2)}}}}
+.later .blast,.later .fuse{{animation-delay:-7.7s}}
+@media(prefers-reduced-motion:reduce){{.scene{{display:none}}}}
+</style>
+<g class="scene" shape-rendering="crispEdges">
+  <g class="enemy"><g class="walk"><use xlink:href="#drone" transform="scale(2)"/></g></g>
+  <g transform="translate(1216 117) scale(2)"><g class="fuse"><use xlink:href="#bomb"/></g><g class="blast"><use xlink:href="#burst"/></g></g>
+  <g transform="translate(1216 148) scale(2)"><g class="blast"><use xlink:href="#burst"/></g></g>
+  <g class="later" transform="translate(1402 148) scale(2)"><g class="fuse"><use xlink:href="#bomb"/></g><g class="blast"><use xlink:href="#burst"/></g></g>
+  <g class="runner"><g class="walk"><use xlink:href="#pilot" transform="scale(2)"/></g></g>
+</g>"""
+
+
 def chart(login, days):
-    start, end = min(days), max(days)
-    sunday = start - timedelta(days=(start.weekday() + 1) % 7)
-    last_column = (date(end.year, 12, 31) - sunday).days // 7
-    step = 874 / max(1, last_column)
-    stop = (end - sunday).days // 7
-    total = sum(count for count, _ in days.values())
-    active = sum(count > 0 for count, _ in days.values())
+    end = max(days)
+    start = end - timedelta(days=364 + (end.weekday() + 1) % 7)
+    total = sum(count for day, (count, _) in days.items() if day >= start)
     svg = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="303" viewBox="0 0 1000 303" role="img" aria-labelledby="title desc">',
-        f'<title id="title">{end.year} contributions by {escape(login)}</title>',
-        f'<desc id="desc">A traveling crane builds the calendar one column at a time. {total} contributions across {active} active days through {end:%B %d}.</desc>',
-        '<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;fill:#aaa5b9}',
-        '.crane{animation:track 16s linear infinite}',
-        f'@keyframes track{{0%,5%{{transform:translateX(0)}}65%,84%{{transform:translateX({step * stop:.2f}px)}}98%,100%{{transform:translateX(0)}}}}',
-        '.cell{animation-duration:16s;animation-timing-function:linear;animation-iteration-count:infinite}',
-        '.grid{animation:clear 16s linear infinite}@keyframes clear{0%,84%{opacity:1}91%,99.9%{opacity:0}100%{opacity:1}}',
-        '@media(prefers-reduced-motion:reduce){*{animation:none!important}}',
-        '</style><defs><linearGradient id="bg" x2="1" y2=".5"><stop stop-color="#151515"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>',
-        '<clipPath id="field"><rect x="69" y="118" width="884" height="129"/></clipPath></defs>',
-        '<rect x="1" y="1" width="998" height="301" rx="20" fill="url(#bg)" stroke="#303030"/>',
-        f'<text x="30" y="48" fill="#efeaf1" font-size="30" font-weight="700">{end.year} contributions</text>',
-        f'<text x="966" y="46" text-anchor="end" class="mono">{total:,} contributions · {active} active days</text>',
-        '<path d="M30 66H969" stroke="#34313f"/>',
+        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1692" height="286" viewBox="0 0 1692 286" role="img" aria-labelledby="title desc">',
+        f'<title id="title">{escape(login)} · {total} contributions</title>',
+        f'<desc id="desc">Public activity from {start} to {end}. A pixel pilot dodges blasts across the calendar.</desc>',
+        '<rect x="1" y="1" width="1690" height="284" rx="23" fill="#0a101f" stroke="#163e4f" stroke-width="2"/>',
     ]
-    # Use one shared clock so each column falls as the trolley passes overhead.
-    keyframes = []
-    for column in range(stop + 1):
-        drop = 5 + 60 * column / max(1, stop)
-        keyframes.append(
-            f'@keyframes col{column}{{0%,{drop:.2f}%{{opacity:0;transform:translateY(var(--lift))}}'
-            f'{drop + .2:.2f}%{{opacity:.9}}{drop + 2.2:.2f}%{{opacity:1;transform:translateY(2px)}}'
-            f'{drop + 3:.2f}%,100%{{opacity:1;transform:none}}}}'
-        )
-    svg.append('<style>' + '\n'.join(keyframes) + '</style>')
-    for month in range(1, 13):
-        first = date(end.year, month, 1)
-        x = 70 + ((first - sunday).days // 7) * step
-        svg.append(f'<text x="{x:.1f}" y="90" class="mono">{first:%b}</text>')
-    for label, row in (("Mon", 1), ("Wed", 3), ("Fri", 5)):
-        svg.append(f'<text x="26" y="{148 + 15 * row}" class="mono">{label}</text>')
-    svg.append('<path d="M76 104H949" stroke="#645a66" stroke-width="3"/>')
-    blocks = []
-    for day, (count, level) in days.items():
-        column, row = divmod((day - sunday).days, 7)
-        x, y = 70 + column * step, 137 + row * 15
-        rect = f'x="{x:.1f}" y="{y}" width="12" height="12" rx="2.6"'
-        svg.append(f'<rect {rect} fill="#171923" stroke="#2b2936" stroke-width=".7"/>')
-        style = f'animation-name:col{column};--lift:{118 - y}px'
-        blocks.append(f'<rect {rect} class="cell" fill="{COLORS[level]}" style="{style}"><title>{day}: {count} contributions</title></rect>')
-    svg.extend(['<g clip-path="url(#field)"><g class="grid">', *blocks, '</g></g>'])
-    svg.extend([
-        '<g transform="translate(76 104)"><g class="crane"><circle cx="-6" cy="-2" r="3" fill="#a19ab0"/><circle cx="6" cy="-2" r="3" fill="#a19ab0"/>',
-        '<rect x="-11" y="0" width="22" height="7" rx="2" fill="#c4a880"/><path d="M0 7v8m-5 5 2-5h6l2 5" stroke="#b1a8bd" stroke-width="1.8" fill="none"/>',
-        '<rect x="-3.5" y="18" width="7" height="6" rx="1.5" fill="#a6a2c8"/></g></g>',
-        '<path d="M30 252H969" stroke="#34313f"/>',
-        f'<text x="30" y="280" class="mono">Jan 1 – {end:%b} {end.day}, {end.year}</text>',
-        '<text x="789" y="280" class="mono">Less</text>',
-    ])
-    for i, color in enumerate(COLORS):
-        svg.append(f'<rect x="{832 + 16 * i}" y="269" width="12" height="12" rx="2" fill="{color}"/>')
-    svg.append('<text x="920" y="280" class="mono">More</text></svg>')
-    return "\n".join(svg) + "\n"
+    for index in range(53 * 7):
+        day = start + timedelta(days=index)
+        column, row = divmod(index, 7)
+        x, y = 24 + column * 31, 41 + row * 31
+        if row == 0 and (index == 0 or day.day <= 7):
+            svg.append(f'<text x="{x+2}" y="34" font-family="Georgia,serif" font-size="14" fill="#a9b9d0">{day:%b}</text>')
+        count, level = days.get(day, (0, 0))
+        caption = f"{day}: {count} contributions" if day <= end else str(day)
+        svg.append(f'<rect x="{x}" y="{y}" width="28" height="28" rx="4" fill="{COLORS[level]}"><title>{caption}</title></rect>')
+    svg.extend([arcade(), "</svg>", ""])
+    return "\n".join(svg)
 
 
 def main():
@@ -137,7 +172,7 @@ def main():
         prior = fetch_weeks(login, os.environ["GITHUB_TOKEN"], first, last)
         history.update(calendar_days(prior, first, last))
     refresh(login, history)
-    content = chart(login, days)
+    content = chart(login, history)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     temporary = OUTPUT.with_suffix(".tmp")
     temporary.write_text(content, encoding="utf-8")
