@@ -31,6 +31,6 @@
 <pattern id="lines" width="3" height="5" patternUnits="userSpaceOnUse"><path d="M0 4H3" stroke="#a3afab" opacity=".065"/></pattern></defs>
 <rect x=".5" y=".5" width="999" height="194" rx="12" fill="#090e10" stroke="#31544c"/>
 <rect width="1000" height="195" rx="12" fill="url(#lines)"/>
-<g font-family="monospace" font-size="11" fill="#9aaeaa"><circle cx="20" cy="17" r="3" fill="#f0a186"/><circle cx="31" cy="17" r="3" fill="#e0ba75"/><circle cx="42" cy="17" r="3" fill="#78cba8"/><text x="60" y="21">priyanshukumawat33374-oss@github ~ $ whoami</text></g>
+<g font-family="monospace" font-size="11" fill="#9aaeaa"><circle cx="20" cy="17" r="3" fill="#f0a186"/><circle cx="31" cy="17" r="3" fill="#e0ba75"/><circle cx="42" cy="17" r="3" fill="#78cba8"/><text x="60" y="21">pryxnshu@github ~ $ whoami</text></g>
 <g clip-path="url(#reveal)"><g transform="translate(48 63)"><g class="face"><use xlink:href="#letters" transform="translate(9 8)" fill="#4c4c43"/><use xlink:href="#letters" transform="translate(6 5)" fill="#847651"/><use xlink:href="#letters" transform="translate(3 2)" fill="#b9a478"/><use xlink:href="#letters" fill="url(#gold)"/><use class="bright" xlink:href="#letters" fill="#fff5c8"/></g></g></g>
 </svg>
