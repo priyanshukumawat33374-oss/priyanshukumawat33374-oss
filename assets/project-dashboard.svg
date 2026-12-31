@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="182" viewBox="0 0 520 182" role="img" aria-labelledby="title">
+<title id="title">GitHub Profile Dashboard</title>
+<rect width="520" height="182" rx="14" fill="#0a101f"/>
+<g fill="none" stroke="#af8cff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M27 23h25v21H27z M27 30h25 M34 30v14"/>
+<path stroke="#22d3ee" d="M477 42l16-16m-13 0h13v13"/>
+</g>
+<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">
+<text x="67" y="41" font-size="22" font-weight="700" fill="#22d3ee">GitHub Profile Dashboard</text>
+<text x="26" y="81" fill="#b5c2d6" font-size="18">Purple particles form four animated scenes.<tspan x="26" dy="25">GitHub Actions refreshes my stats daily.</tspan></text>
+</g>
+<path d="M26 127H494" stroke="#223049"/>
+<text x="26" y="159" fill="#b99aff" font-family="monospace" font-size="15" xml:space="preserve">SVG   ·   Python   ·   GitHub Actions</text>
+</svg>
