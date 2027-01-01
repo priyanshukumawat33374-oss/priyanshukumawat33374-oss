@@ -8,7 +8,7 @@
 <text x="299" y="71" class="stat" text-anchor="start">0</text>
 <path transform="translate(35 94)" d="M-7 -2A8 8 0 1 1-7 3 M-8 -7v6h5 M0 -4v4l3 2" stroke="#a78bfa" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="54" y="99" class="stat" text-anchor="start">Total Commits:</text>
-<text x="299" y="99" class="stat" text-anchor="start">37</text>
+<text x="299" y="99" class="stat" text-anchor="start">38</text>
 <path transform="translate(35 122)" d="M-5 -3V4 M-5 -7a2 2 0 1 0 .01 0 M-5 4a2 2 0 1 0 .01 0 M5 4a2 2 0 1 0 .01 0 M5 4v-6q0-3-4-3l2-2 M1 -5l2 2" stroke="#a78bfa" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="54" y="127" class="stat" text-anchor="start">Total PRs:</text>
 <text x="299" y="127" class="stat" text-anchor="start">11</text>
